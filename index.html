@@ -3,15 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Caffequino — Small-Batch Cebu Micro-Roastery</title>
+  <title>Caffequino — Fresh Coffee Every Day</title>
   <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
   <header>
     <div class="header-content">
       <div class="brand-container">
-        <svg class="brand-logo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <svg class="brand-logo" viewBox="0 0 24 24" fill="none" stroke="#E8D5C3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M18 8h1a4 4 0 0 1 0 8h-1"></path>
           <path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"></path>
           <line x1="6" y1="1" x2="6" y2="4"></line>
@@ -20,7 +21,7 @@
         </svg>
         <div class="brand-titles">
           <h1>Caffequino</h1>
-          <p><em>Small-Batch Cebu Micro-Roastery</em></p>
+          <p><em>Where every cup tells a story.</em></p>
         </div>
       </div>
 
@@ -34,126 +35,162 @@
   </header>
 
   <main>
-    <!-- HERO / INTRO SECTION WITH 3 SHOWCASE VIDEOS -->
-    <section id="hero" class="editorial-hero">
-      <div class="hero-text-block">
-        <span class="micro-label">Cebuano Craft Roasting</span>
-        <h2>Handcrafted Specialty Coffee, Roasted Weekly in Mabolo since 2015.</h2>
-        <p>We source traceable micro-lots directly from dedicated growers in Benguet and Mt. Apo. Every bean is profiled to unlock its honest regional origin notes, roasted in calibrated small batches on our custom drum roaster.</p>
+
+    <section id="welcome">
+      <div class="welcome-hero-banner">
+        <span class="micro-label">Caffequino Craft Coffee</span>
+        <h2>Handcrafted coffee, roasted weekly in Cebu since 2015.</h2>
+        <p>Step into a warm space where every cup tells a story. Order ahead for quick pickup or stay a while.</p>
         <div class="intro-links">
-          <a href="menu.html" class="cta-btn accent">Browse Coffee Board</a>
-          <a href="about.html" class="cta-btn subtle">Meet Our Roasters</a>
+          <a href="about.html">Learn about us</a>
+          <a href="menu.html">See the menu</a>
+          <a href="visit.html">Find us</a>
         </div>
       </div>
 
-      <!-- 3 Showcase Videos -->
+      <!-- Live Order & Prep Status Ticker -->
+      <div class="status-ticker" role="status">
+        <div class="ticker-item">
+          <span class="ticker-dot" aria-hidden="true"></span>
+          <span><strong>Live Kitchen:</strong> Open &amp; Brewing Today (Avg. pickup prep: 8–12 mins)</span>
+        </div>
+        <div class="ticker-item" style="color: #7A5C48;">
+          <span>&#x2615; Order ahead online or walk-in anytime</span>
+        </div>
+      </div>
+
       <div class="welcome-video-container">
         <div class="welcome-video">
-          <video src="Videos/Coffe.mp4" autoplay muted loop playsinline></video>
+          <video autoplay muted loop playsinline poster="pictures/drinks/latte.png">
+            <source src="Videos/Coffe.mp4" type="video/mp4">
+          </video>
         </div>
         <div class="welcome-video">
-          <video src="Videos/Coffe1.mp4" autoplay muted loop playsinline></video>
+          <video autoplay muted loop playsinline poster="pictures/drinks/latte.png">
+            <source src="Videos/coffe1.mp4" type="video/mp4">
+          </video>
         </div>
         <div class="welcome-video">
-          <video src="Videos/Coffe2.mp4" autoplay muted loop playsinline></video>
+          <video autoplay muted loop playsinline poster="pictures/drinks/latte.png">
+            <source src="Videos/coffe2.mp4" type="video/mp4">
+          </video>
         </div>
       </div>
     </section>
 
-    <!-- ASYMMETRIC EDITORIAL STORY SECTION -->
-    <section id="story-block" class="editorial-split">
-      <div class="story-aside">
-        <span class="micro-label">The Roast Process</span>
-        <h3>No marketing fluff. Just pure heat, airflow, and timing.</h3>
-        <p>Great specialty coffee is a series of precise, daily human choices. We roast on Tuesdays and Thursdays in Mabolo, Cebu City. We taste each cupping batch to ensure that our espresso runs sweet, chocolatey, and clean, while our single-origin manual pours display clear floral and stone fruit brilliance.</p>
-        <div class="origin-metrics">
-          <div class="metric-item">
-            <span class="metric-val">100%</span>
-            <span class="metric-key">Traceable Micro-lots</span>
+    <section id="signature-pours">
+      <h2>Signature Pours</h2>
+      <div class="menu-grid">
+        <a href="menu.html" class="menu-item">
+          <img src="pictures/drinks/latte.png" alt="Caffè Latte" loading="lazy">
+          <div class="menu-content">
+            <div class="menu-row">
+              <span class="menu-name">Caffè Latte</span>
+              <span class="menu-base-price">PHP 75</span>
+            </div>
+            <p class="menu-note">Smooth espresso bathed in silky steamed milk</p>
           </div>
-          <div class="metric-item">
-            <span class="metric-val">84+</span>
-            <span class="metric-key">SCA Cupping Score</span>
+        </a>
+
+        <a href="menu.html" class="menu-item">
+          <img src="pictures/drinks/icedmacchiato.png" alt="Iced Caramel Macchiato" loading="lazy">
+          <div class="menu-content">
+            <div class="menu-row">
+              <span class="menu-name">Iced Caramel Macchiato</span>
+              <span class="menu-base-price">PHP 114</span>
+            </div>
+            <p class="menu-note">Vanilla-spiked espresso layered over milk</p>
           </div>
-        </div>
+        </a>
+
+        <a href="menu.html" class="menu-item">
+          <img src="pictures/drinks/coldbrew.png" alt="Cold Brew" loading="lazy">
+          <div class="menu-content">
+            <div class="menu-row">
+              <span class="menu-name">Cold Brew</span>
+              <span class="menu-base-price">PHP 59</span>
+            </div>
+            <p class="menu-note">Smooth, naturally sweet, never bitter</p>
+          </div>
+        </a>
       </div>
-      <div class="story-featured-card">
-        <span class="micro-label">Weekly Batch Feature</span>
-        <h4>Benguet Arabica — Sitio Belis</h4>
-        <p>A beautiful washed process micro-lot grown at 1,450 MASL. Roasted to a light-medium profile to accentuate citrus blossom, red grape acidity, and a smooth molasses finish.</p>
-        <hr class="hairline-divider">
-        <div class="feature-footer">
-          <span>SCA Score: <strong>85.5</strong></span>
-          <span>Roast Date: <strong>Every Tuesday</strong></span>
+      <p class="section-cta"><a href="menu.html">View Full Menu &amp; Order →</a></p>
+    </section>
+
+    <section id="craft" class="feature-hero-section">
+      <div class="feature-hero-header">
+        <h2>Our Craft & Philosophy</h2>
+        <p class="feature-hero-sub">Discover what makes every cup at Caffequino an exceptional experience.</p>
+      </div>
+      <div class="feature-card-grid">
+        <div class="feature-card">
+          <div class="feature-icon">&#x1F331;</div>
+          <h3>Sustainable Sourcing</h3>
+          <p>Ethically harvested beans from partner farms committed to environmental stewardship and fair grower wages.</p>
         </div>
-        <a href="menu.html" class="card-action-link">Order Ahead for Pickup ↗</a>
+        <div class="feature-card feature-card-highlight">
+          <div class="feature-badge">Master Roasters</div>
+          <div class="feature-icon">&#x1F525;</div>
+          <h3>Small-Batch Roasting</h3>
+          <p>Roasted in calibrated batches to unlock distinct flavor profiles, vibrant acidity, and chocolatey finishes.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">&#x2615;</div>
+          <h3>Expert Barista Pours</h3>
+          <p>Precision extraction and silky microfoam texture tailored to perfection in every single cup.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">&#x1F3E1;</div>
+          <h3>Cozy Ambiance</h3>
+          <p>A warm neighborhood sanctuary designed for relaxed conversations, focused work, and peaceful moments.</p>
+        </div>
+        <div class="feature-card" style="grid-column: span 2;">
+          <div class="feature-icon">&#x26A1;</div>
+          <h3>Live Order Tracking</h3>
+          <p>Seamless pickup and delivery ordering with real-time kitchen status updates right from your device.</p>
+        </div>
       </div>
     </section>
 
-    <!-- ROAST SELECTION BOARD -->
-    <section id="roasts-board">
-      <div class="board-header">
-        <span class="micro-label">Café Menu</span>
-        <h2>Honest, Calibrated Roasts</h2>
-        <p>We believe in simple, tactile price lists instead of complicated digital graphics. Roasted weekly in micro-batches.</p>
-      </div>
-
-      <div class="menu-price-board">
-        <div class="board-column">
-          <h3>Espresso &amp; Milk</h3>
-          <div class="price-row">
-            <span class="item-name">Espresso Double Shot</span>
-            <span class="item-price">PHP 75</span>
+    <section id="reviews">
+      <h2>Leave a Review</h2>
+      <div class="review-form-card">
+        <p style="margin-bottom: 20px; color: #5C4033; font-size: 0.95em;">Have you visited Caffequino or enjoyed our coffee? We would love to hear your thoughts!</p>
+        <form id="review-submission-form">
+          <div class="field" style="margin-bottom: 16px;">
+            <label for="review-name">Your Name</label>
+            <input type="text" id="review-name" name="name" placeholder="e.g., Juan Dela Cruz" required autocomplete="name">
           </div>
-          <p class="item-desc">Sweet, concentrated pull of our Mabolo House blend. Balanced dark cocoa and hazelnut notes.</p>
-
-          <div class="price-row">
-            <span class="item-name">Cappuccino</span>
-            <span class="item-price">PHP 75</span>
+          <div class="field" style="margin-bottom: 16px;">
+            <label for="review-rating">Rating</label>
+            <select id="review-rating" name="rating" required style="width: 100%; padding: 12px; border: 1px solid #E6DDD0; border-radius: 8px; background: #FAF6F0; color: #2C1A12; font-family: inherit;">
+              <option value="5">★★★★★ (5/5) — Outstanding</option>
+              <option value="4">★★★★☆ (4/5) — Great</option>
+              <option value="3">★★★☆☆ (3/5) — Good</option>
+              <option value="2">★★☆☆☆ (2/5) — Bad</option>
+              <option value="1">★☆☆☆☆ (1/5) — Terrible</option>
+            </select>
           </div>
-          <p class="item-desc">Double espresso, sweet texturized whole milk, and a dense, rich microfoam cap.</p>
-
-          <div class="price-row">
-            <span class="item-name">Caffè Latte</span>
-            <span class="item-price">PHP 75</span>
+          <div class="field" style="margin-bottom: 20px;">
+            <label for="review-comment">Your Review</label>
+            <textarea id="review-comment" name="comment" rows="3" placeholder="Tell us about your favorite drink, roast notes, or café experience..." required></textarea>
           </div>
-          <p class="item-desc">Silky, smooth, and highly approachable. Perfect ratio of double espresso and steamed milk.</p>
-
-          <div class="price-row">
-            <span class="item-name">Mocha</span>
-            <span class="item-price">PHP 75</span>
-          </div>
-          <p class="item-desc">Double espresso blended with premium dark tableya cacao and steamed milk.</p>
-        </div>
-
-        <div class="board-column">
-          <h3>Cold &amp; Brews</h3>
-          <div class="price-row">
-            <span class="item-name">Iced Americano</span>
-            <span class="item-price">PHP 114</span>
-          </div>
-          <p class="item-desc">Poured over ice. Crisp, refreshing double espresso shot with balanced chocolate notes.</p>
-
-          <div class="price-row">
-            <span class="item-name">Cold Brew Reserve</span>
-            <span class="item-price">PHP 59</span>
-          </div>
-          <p class="item-desc">18-hour slow cold extraction of our single-origin roast. Superbly clean and low-acidity.</p>
-
-          <div class="price-row">
-            <span class="item-name">Iced Caramel Macchiato</span>
-            <span class="item-price">PHP 114</span>
-          </div>
-          <p class="item-desc">Rich layers of fresh cold milk, vanilla, double espresso, and handcrafted caramel drizzle.</p>
-
-          <div class="price-row">
-            <span class="item-name">Hot Chocolate Premium</span>
-            <span class="item-price">PHP 55</span>
-          </div>
-          <p class="item-desc">Traditional rich Cebuano tableya cacao whisked to a warm, velvety finish.</p>
-        </div>
+          <button type="submit" class="submit-btn">Submit Review</button>
+        </form>
+        <p id="review-success-msg" role="status" hidden style="margin-top: 16px; text-align: center; color: #2E7D32; font-weight: 600;">Thank you for sharing your feedback with Caffequino!</p>
       </div>
     </section>
+
+    <section id="visit-hours">
+      <div class="hours-strip">
+        <div class="hours-info">
+          <p><strong class="micro-label">Opening Hours</strong><br>Monday – Sunday, 8:00 AM – 10:00 PM</p>
+          <p><strong class="micro-label">Location</strong><br>Cebu City, Philippines</p>
+        </div>
+        <a href="visit.html" class="hours-btn">Plan Your Visit</a>
+      </div>
+    </section>
+
   </main>
 
   <footer>
@@ -162,5 +199,16 @@
   </footer>
 
   <script src="script.js" defer></script>
+  <script>
+    const reviewForm = document.getElementById('review-submission-form');
+    if (reviewForm) {
+      reviewForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        reviewForm.hidden = true;
+        const msg = document.getElementById('review-success-msg');
+        if (msg) msg.hidden = false;
+      });
+    }
+  </script>
 </body>
 </html>
