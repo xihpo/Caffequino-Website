@@ -3,16 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Staff Admin &amp; Barista Dashboard — Caffequino</title>
+  <title>Staff Admin Portal &amp; KDS — Caffequino</title>
   <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
 
-  <header>
+  <header class="admin-header">
     <div class="header-content">
       <div class="brand-container">
-        <svg class="brand-logo" viewBox="0 0 24 24" fill="none" stroke="#E8D5C3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <svg class="brand-logo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M18 8h1a4 4 0 0 1 0 8h-1"></path>
           <path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"></path>
           <line x1="6" y1="1" x2="6" y2="4"></line>
@@ -20,24 +19,33 @@
           <line x1="14" y1="1" x2="14" y2="4"></line>
         </svg>
         <div class="brand-titles">
-          <h1>Caffequino Staff</h1>
-          <p><em>Management &amp; Barista Control Center</em></p>
+          <h1>Caffequino</h1>
+          <p><em>Barista &amp; Staff Admin Portal</em></p>
         </div>
       </div>
 
-      <nav>
-        <a href="index.html">Home</a>
-        <a href="menu.html">Customer Order</a>
-      </nav>
+      <div class="header-nav-cluster">
+        <div class="live-status-pill">
+          <span class="pulse-dot"></span>
+          <span>Bar Open · Live Sync</span>
+        </div>
+        <nav class="admin-nav">
+          <a href="index.html">Home</a>
+          <a href="menu.html">Customer Order</a>
+        </nav>
+      </div>
     </div>
   </header>
 
-  <main>
+  <main class="admin-main">
     <!-- LOGIN SCREEN -->
     <div id="login-view" class="login-container">
       <div class="login-card">
-        <h2>Staff Portal</h2>
-        <p>Please log in with your authorized credentials to access the kitchen queue and menu controls.</p>
+        <div class="login-badge-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+        </div>
+        <h2>Barista Authentication</h2>
+        <p>Enter authorized staff credentials to access live kitchen queues and inventory controls.</p>
 
         <div id="login-error" class="error-msg" hidden>Invalid email or password. Please try again.</div>
 
@@ -50,29 +58,35 @@
             <label for="login-password">Password</label>
             <input type="password" id="login-password" name="password" placeholder="••••••••" required autocomplete="current-password">
           </div>
-          <button type="submit" class="submit-btn">Log In</button>
+          <button type="submit" class="submit-btn">Authorize Session</button>
         </form>
-        <div style="margin-top: 16px; font-size: 0.85em; color: #7A5C48; text-align: center;">
+        <div class="demo-credentials">
           Demo login: <strong>staff@caffequino.com</strong> / <strong>coffee123</strong>
         </div>
       </div>
     </div>
 
-    <!-- DASHBOARD VIEW (Two-Column Layout) -->
+    <!-- DASHBOARD VIEW -->
     <div id="dashboard-view" hidden>
-      <div class="dashboard-header">
+      <div class="dashboard-toolbar">
         <div>
-          <h2>Kitchen &amp; Menu Dashboard</h2>
-          <p style="color: #7A5C48;">Manage live orders and toggle item availability in real time.</p>
+          <h2>Barista Dispatch &amp; Menu Matrix</h2>
+          <p class="toolbar-sub">Real-time order queue management and instant inventory availability toggles.</p>
         </div>
-        <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
-          <button type="button" id="kds-fullscreen-btn" class="action-btn" style="background: #FAF6F0; border-color: #E6DDD0; font-size: 0.8em;">&#x26F6; Fullscreen</button>
-          <button type="button" id="sound-toggle-btn" class="action-btn" style="background: #FAF6F0; border-color: #E6DDD0; font-size: 0.8em;">&#x1F514; Sound: On</button>
-          <button type="button" id="logout-btn" class="hours-btn" style="background: #A94442;">Log Out</button>
+        <div class="toolbar-actions">
+          <button type="button" id="kds-fullscreen-btn" class="kds-tool-btn">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+            Fullscreen
+          </button>
+          <button type="button" id="sound-toggle-btn" class="kds-tool-btn">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
+            <span id="sound-text">Sound: On</span>
+          </button>
+          <button type="button" id="logout-btn" class="logout-action-btn">Sign Out</button>
         </div>
       </div>
 
-      <!-- STATS SUMMARY ROW -->
+      <!-- UNIFIED SHIFT SUMMARY & QUEUE COUNTERS ROW -->
       <div class="stats-row" aria-live="polite">
         <div class="stat-card stat-pending">
           <span class="micro-label">Pending Queue</span>
@@ -86,23 +100,29 @@
           <span class="micro-label">Ready for Pickup</span>
           <div id="stat-ready" class="stat-value">0</div>
         </div>
+        <div class="stat-card stat-revenue">
+          <span class="micro-label">Shift Revenue</span>
+          <div id="shift-revenue" class="stat-value primary">PHP 0</div>
+        </div>
+        <div class="stat-card stat-cups">
+          <span class="micro-label">Cups Brewed</span>
+          <div id="shift-cups" class="stat-value">0</div>
+        </div>
+        <div class="stat-card stat-top">
+          <span class="micro-label">Top Pour</span>
+          <div id="shift-topseller" class="stat-value highlight">—</div>
+        </div>
       </div>
+
       <div id="toast-banner" role="status" aria-live="polite" style="display:none;"></div>
 
-      <!-- SHIFT SUMMARY BAR -->
-      <div style="background: #FAF6F0; border: 1px solid #E6DDD0; border-radius: 12px; padding: 14px 20px; margin-bottom: 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; font-size: 0.9em;">
-        <div><strong>Shift Summary:</strong> Sales: <span id="shift-revenue" style="color: #B86B35; font-weight: 700;">PHP 0</span></div>
-        <div>Total Cups: <span id="shift-cups" style="font-weight: 700;">0</span></div>
-        <div>Top Seller: <span id="shift-topseller" style="font-weight: 700; color: #3D2516;">—</span></div>
-      </div>
-
-      <!-- SUGGESTION BANNER -->
-      <div style="background: #FFF3E0; border: 1px solid #FFE0B2; border-radius: 14px; padding: 16px 20px; margin-bottom: 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;">
-        <div style="display: flex; align-items: center; gap: 12px;">
-          <span style="font-size: 1.4em;">&#x1F4A1;</span>
+      <!-- BARISTA WORKFLOW TIP -->
+      <div class="workflow-tip-banner">
+        <div class="workflow-tip-content">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0;"><path d="M12 2a7 7 0 0 1 7 7c0 2.38-1.19 4.47-3 5.74V17a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1v-2.26C6.19 13.47 5 11.38 5 9a7 7 0 0 1 7-7z"></path><line x1="9" y1="21" x2="15" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
           <div>
-            <h4 style="font-family: 'Fraunces', serif; color: #3D2516; font-size: 1em; margin-bottom: 2px;">Barista Workflow Tip</h4>
-            <p style="font-size: 0.85em; color: #7A5C48;">When peak hours hit, mark items as "Sold Out" instantly on the right to prevent incoming customer orders for out-of-stock beans or milk.</p>
+            <h4>Barista Workflow Tip</h4>
+            <p>During peak morning rushes, toggle items instantly to "Sold Out" on the right sidebar to synchronize customer ordering in real time.</p>
           </div>
         </div>
       </div>
@@ -110,18 +130,18 @@
       <div class="dashboard-grid">
         <!-- LEFT COLUMN: Live Orders -->
         <div class="admin-section">
-          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; flex-wrap: wrap; gap: 10px;">
-            <div style="display: flex; align-items: center; gap: 10px;">
-              <h3 style="margin: 0;">Live Orders</h3>
-              <span id="order-count-badge" style="background: #B86B35; color: #FFF; font-size: 0.75em; font-weight: 700; padding: 2px 8px; border-radius: 999px;">0</span>
+          <div class="section-header-row">
+            <div class="title-with-badge">
+              <h3>Live Kitchen Queue</h3>
+              <span id="order-count-badge" class="count-pill">0</span>
             </div>
-            <button type="button" id="clear-completed-btn" class="action-btn" style="background: #FAF6F0; border-color: #E6DDD0; font-size: 0.75em;">Clear Completed</button>
+            <button type="button" id="clear-completed-btn" class="subtle-action-btn">Clear Completed</button>
           </div>
 
           <!-- Filters & Search Bar -->
-          <div style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px;">
-            <input type="text" id="order-search" placeholder="Search by customer name..." style="padding: 8px 12px; border: 1px solid #E6DDD0; border-radius: 10px; font-size: 0.9em; background: #FAF6F0; outline: none; font-family: inherit;">
-            <div style="display: flex; gap: 6px; flex-wrap: wrap;" id="order-filter-tabs">
+          <div class="order-controls-stack">
+            <input type="text" id="order-search" placeholder="Filter by customer name or order #..." class="search-input-field">
+            <div class="filter-tabs-cluster" id="order-filter-tabs">
               <button type="button" class="filter-tab active" data-filter="all">All</button>
               <button type="button" class="filter-tab" data-filter="Pending">Pending</button>
               <button type="button" class="filter-tab" data-filter="Brewing">Brewing</button>
@@ -131,29 +151,29 @@
           </div>
 
           <div id="orders-container" class="orders-column">
-            <!-- Dynamically populated via admin.js -->
+            <!-- Dynamically populated via script.js -->
           </div>
         </div>
 
         <!-- RIGHT COLUMN: Menu Status & Customer Suggestions -->
-        <div style="display: flex; flex-direction: column; gap: 24px;">
+        <div class="admin-sidebar-stack">
           <div class="admin-section">
-            <h3>Menu Status</h3>
-            <p style="color: #7A5C48; font-size: 0.9em; margin-bottom: 16px;">Toggle items as sold out to save state to localStorage.</p>
+            <h3>Menu Availability Matrix</h3>
+            <p class="section-desc">Instant inventory toggles. Disables ordering on customer terminals immediately.</p>
 
             <div class="menu-status-list" id="menu-status-grid">
-              <!-- Populated via admin.js -->
+              <!-- Populated via script.js -->
             </div>
           </div>
 
           <div class="admin-section">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
-              <h3 style="margin: 0;">Customer Suggestions</h3>
-              <span id="suggestion-count-badge" style="background: #B86B35; color: #FFF; font-size: 0.75em; font-weight: 700; padding: 2px 8px; border-radius: 999px;">0</span>
+            <div class="section-header-row">
+              <h3 style="margin: 0;">Customer Feedback</h3>
+              <span id="suggestion-count-badge" class="count-pill">0</span>
             </div>
-            <p style="color: #7A5C48; font-size: 0.9em; margin-bottom: 16px;">Ideas and flavor requests submitted by customers.</p>
-            <div id="suggestions-container" style="display: flex; flex-direction: column; gap: 10px; max-height: 400px; overflow-y: auto;">
-              <!-- Populated via admin.js -->
+            <p class="section-desc">Inquiries and flavor requests submitted via the customer portal.</p>
+            <div id="suggestions-container" class="suggestions-scroll-box">
+              <!-- Populated via script.js -->
             </div>
           </div>
         </div>
@@ -161,9 +181,9 @@
     </div>
   </main>
 
-  <footer>
-    <p>© 2026 Caffequino Staff Portal. </p>
-    <p><a href="index.html">Back to Home Website</a></p>
+  <footer class="admin-footer">
+    <p>© 2026 Caffequino Staff Admin Portal &amp; KDS.</p>
+    <p><a href="index.html">Return to Public Website</a></p>
   </footer>
 
   <script src="script.js" defer></script>

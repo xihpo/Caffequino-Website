@@ -185,24 +185,24 @@
 
           <div style="display: flex; align-items: center; justify-content: space-between; background: #FFF; border: 1px solid #E6DDD0; border-radius: 10px; padding: 10px 14px; margin-top: 4px;">
             <div style="text-align: center; flex: 1; opacity: ${stage1Active ? '1' : '0.4'};">
-              <div style="font-size: 1.2em;">\u{1F4CB}</div>
-              <div style="font-size: 0.75em; font-weight: 700; color: #3D2516; margin-top: 2px;">Pending Queue</div>
+              <div style="font-size: 0.85em; font-weight: 700;">[Queue]</div>
+              <div style="font-size: 0.75em; font-weight: 700; color: #3D2516; margin-top: 2px;">Pending</div>
             </div>
             <div style="flex: 0 0 24px; text-align: center; color: #B86B35; font-weight: bold;">➔</div>
             <div style="text-align: center; flex: 1; opacity: ${stage2Active ? '1' : '0.4'};">
-              <div style="font-size: 1.2em;">\u{2615}</div>
-              <div style="font-size: 0.75em; font-weight: 700; color: #3D2516; margin-top: 2px;">Brewing Now</div>
+              <div style="font-size: 0.85em; font-weight: 700;">[Brew]</div>
+              <div style="font-size: 0.75em; font-weight: 700; color: #3D2516; margin-top: 2px;">Brewing</div>
             </div>
             <div style="flex: 0 0 24px; text-align: center; color: #B86B35; font-weight: bold;">➔</div>
             <div style="text-align: center; flex: 1; opacity: ${stage3Active ? '1' : '0.4'};">
-              <div style="font-size: 1.2em;">\u{2728}</div>
-              <div style="font-size: 0.75em; font-weight: 700; color: #3D2516; margin-top: 2px;">Ready for Pickup</div>
+              <div style="font-size: 0.85em; font-weight: 700;">[Ready]</div>
+              <div style="font-size: 0.75em; font-weight: 700; color: #3D2516; margin-top: 2px;">Pickup</div>
             </div>
           </div>
 
           <div style="display: flex; justify-content: space-between; align-items: center; background: #F5EFE6; padding: 8px 12px; border-radius: 8px; font-size: 0.85em;">
-            <span style="color: #5C3A22; font-weight: 600;">\u{1F4CA} ${queueText}</span>
-            <span style="color: #B86B35; font-weight: 700;">\u{23F1}\u{FE0F} Est. Wait: ~${ewtMinutes} min</span>
+            <span style="color: #5C3A22; font-weight: 600;">Queue: ${queueText}</span>
+            <span style="color: #B86B35; font-weight: 700;">Est. Wait: ~${ewtMinutes} min</span>
           </div>
 
           ${canCancel ? `<div style="display: flex; justify-content: flex-end; margin-top: 4px;"><button type="button" onclick="cancelCustomerOrder(${order.id})" style="background: #FFF1F0; color: #A94442; border: 1px solid #EBCCD1; border-radius: 6px; padding: 4px 10px; font-size: 0.75em; font-weight: 600; cursor: pointer;">Cancel Order</button></div>` : ''}
@@ -215,7 +215,8 @@
     if (!confirm('Are you sure you want to cancel this order?')) return false;
     let orders = [];
     try { orders = JSON.parse(localStorage.getItem('caffequino_orders') || '[]'); } catch (e) {}
-    orders = orders.map(o => o.id === orderId ? { ...o, status: 'Cancelled' } : o);
+    // Completely remove the cancelled order so it never appears on the barista/bartender page
+    orders = orders.filter(o => o.id !== orderId);
     localStorage.setItem('caffequino_orders', JSON.stringify(orders));
 
     let myIds = [];
@@ -499,7 +500,7 @@
         trackerBtn.className = 'floating-tracker-btn';
         trackerBtn.setAttribute('aria-label', 'Track My Order');
         trackerBtn.innerHTML = `
-          <span>\u{1F4E6} Track My Order</span>
+          <span>Track My Order</span>
           <span id="tracker-count" class="tracker-badge" hidden>0</span>
         `;
         document.body.appendChild(trackerBtn);
@@ -540,15 +541,28 @@
           e.preventDefault();
           renderTrackerOrders();
           modal.hidden = false;
+          requestAnimationFrame(() => modal.classList.add('open'));
         });
-        if (close) close.addEventListener('click', () => { modal.hidden = true; });
-        modal.addEventListener('click', (e) => { if (e.target === modal) modal.hidden = true; });
+        const closeTracker = () => { modal.classList.remove('open'); setTimeout(() => { modal.hidden = true; }, 200); };
+        if (close) close.addEventListener('click', closeTracker);
+        modal.addEventListener('click', (e) => { if (e.target === modal) closeTracker(); });
       }
 
       updateTrackerBadge();
     }
 
-    // Bind Order UI (only on menu page with order form)
+    // Track Order Live: switch from receipt to live tracker
+orderElements.trackLiveBtn?.addEventListener('click', () => {
+  closeModal();
+  const tmodal = getEl('tracker-modal');
+  if (tmodal) {
+    renderTrackerOrders();
+    tmodal.hidden = false;
+    requestAnimationFrame(() => tmodal.classList.add('open'));
+  }
+});
+
+// Bind Order UI (only on menu page with order form)
     if (orderElements.orderForm) {
       setStep(1);
       setOrderType('Pickup');
@@ -807,7 +821,8 @@
 
       let orders = [];
       try { orders = JSON.parse(localStorage.getItem('caffequino_orders') || '[]'); } catch (e) {}
-      orders = orders.map(o => o.id === lastSubmittedOrderId ? { ...o, status: 'Cancelled' } : o);
+      // Completely remove the cancelled order so it never appears on the barista/bartender page
+      orders = orders.filter(o => o.id !== lastSubmittedOrderId);
       localStorage.setItem('caffequino_orders', JSON.stringify(orders));
 
       let myIds = [];
@@ -860,6 +875,14 @@
       }
     });
 
+    // 3s poll fallback so status/badge stay live even without storage events
+    setInterval(() => {
+      updateTrackerBadge();
+      if (trackerElements.modal && !trackerElements.modal.hidden) {
+        renderTrackerOrders();
+      }
+    }, 3000);
+
     // Utility functions for external access
     window.cancelCustomerOrder = cancelCustomerOrder;
     window.updateTrackerBadge = updateTrackerBadge;
@@ -899,94 +922,6 @@
     }
   });
 
-  // --- Helper Functions (outside DOMContentLoaded for availability) ---
-  function setupCopyBtn(btnId, textToCopy) {
-    const btn = getEl(btnId);
-    if (!btn) return;
-    btn.addEventListener('click', () => {
-      const handleSuccess = () => {
-        const orig = btn.textContent;
-        btn.textContent = 'Copied!';
-        btn.style.background = '#2E7D32';
-        btn.style.color = '#FFFDF9';
-        setTimeout(() => {
-          btn.textContent = orig;
-          btn.style.background = '#E6DDD0';
-          btn.style.color = '#2C1A12';
-        }, 1500);
-      };
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(textToCopy).then(handleSuccess).catch(() => fallbackCopy(textToCopy, handleSuccess));
-      } else {
-        fallbackCopy(textToCopy, handleSuccess);
-      }
-    });
-  }
-
-  function fallbackCopy(text, cb) {
-    const ta = document.createElement('textarea');
-    ta.value = text;
-    document.body.appendChild(ta);
-    ta.select();
-    document.execCommand('copy');
-    document.body.removeChild(ta);
-    if (cb) cb();
-  }
-
-  function resetCustomerFields() {
-    ['name', 'address', 'phone', 'instructions', 'ref-number'].forEach(id => {
-      const el = getEl(id);
-      if (el) el.value = '';
-    });
-
-    state.drink = 'Caffè Latte';
-    state.quantity = 1;
-    state.qty = 1;
-    state.sizeName = 'Small';
-    state.sizeUp = 0;
-    state.milk = 'Whole';
-    state.milkUp = 0;
-    state.sugar = '75% Regular';
-    state.addOns = [];
-    state.addOnsTotal = 0;
-    state.orderType = 'Pickup';
-    state.paymentMethod = 'Cash';
-    state.customized = false;
-
-    document.querySelectorAll('.menu-item').forEach(c => {
-      const sel = c.dataset.drink === state.drink;
-      c.classList.toggle('selected', sel);
-      c.setAttribute('aria-pressed', String(sel));
-    });
-    document.querySelectorAll('.pill.size, .pill.milk, .pill.sugar').forEach(b => {
-      const active = b.dataset.name === (b.classList.contains('size') ? state.sizeName : b.classList.contains('milk') ? state.milk : state.sugar);
-      b.classList.toggle('active', active);
-      b.setAttribute('aria-checked', String(active));
-    });
-    document.querySelectorAll('.pill.addon').forEach(b => {
-      const active = state.addOns.includes(b.dataset.name);
-      b.classList.remove('active');
-      b.setAttribute('aria-checked', String(active));
-    });
-    document.querySelectorAll('.pill.order-type').forEach(b => {
-      const active = b.dataset.name === state.orderType;
-      b.classList.toggle('active', active);
-      b.setAttribute('aria-checked', active);
-    });
-    document.querySelectorAll('.pill.payment').forEach(b => {
-      const active = b.dataset.name === state.paymentMethod;
-      b.classList.toggle('active', active);
-      b.setAttribute('aria-checked', active);
-    });
-
-    if (orderElements.addressField) orderElements.addressField.hidden = true;
-    if (orderElements.phone) orderElements.phone.required = false;
-    setPaymentMethod('Cash');
-    updateMilkGroup();
-    setStep(1);
-    updateStepBar();
-    recalc();
-  }
 })();
 
 const MENU_ITEMS = [
@@ -1125,7 +1060,7 @@ function checkNewOrders(orders) {
   if (lastOrderCount > 0 && orders.length > lastOrderCount) {
     playBeep();
     const latest = orders[orders.length - 1];
-    showToast(`\u{1F514} New order #${latest.orderNo || 101} from ${latest.name || 'Customer'}!`);
+    showToast(`[Alert] New order #${latest.orderNo || 101} from ${latest.name || 'Customer'}!`);
   }
   lastOrderCount = orders.length;
 }
@@ -1187,6 +1122,7 @@ function renderLiveOrders() {
   // Filter orders
   const filtered = orders.map((order, idx) => ({ ...order, originalIndex: idx })).filter(order => {
     const status = order.status || 'Pending';
+    if (status === 'Cancelled' && currentFilter !== 'Cancelled') return false;
     const matchesFilter = currentFilter === 'all' || status === currentFilter;
     const ordNum = order.orderNo || (101 + order.originalIndex);
     const matchesSearch = !searchQuery || order.name.toLowerCase().includes(searchQuery) || String(ordNum).includes(searchQuery);
@@ -1217,7 +1153,7 @@ function renderLiveOrders() {
         <div style="flex: 1; min-width: 0;">
           <div class="order-card-header">
             <div>
-              <span class="micro-label">Order #${ordNum} • PHP ${order.total} ${order.createdAt ? '• ' + formatAge(order.createdAt) : ''} ${isAging ? '\u{26A0}\u{FE0F}' : ''}</span>
+              <span class="micro-label">Order #${ordNum} • PHP ${order.total} ${order.createdAt ? '• ' + formatAge(order.createdAt) : ''} ${isAging ? '[Aging]' : ''}</span>
               <h4 class="order-customer">${order.name} (${order.orderType})</h4>
             </div>
             <span class="status-badge">${status}</span>
@@ -1249,11 +1185,12 @@ function renderStats(orders) {
   if (statReady) statReady.textContent = orders.filter(o => o.status === 'Ready').length;
 
   // Shift summary calculations
-  const totalRevenue = orders.reduce((sum, o) => sum + (parseFloat(o.total) || 0), 0);
-  const totalCups = orders.reduce((sum, o) => sum + (parseInt(o.quantity) || 1), 0);
+  const validOrders = orders.filter(o => o.status !== 'Cancelled');
+  const totalRevenue = validOrders.reduce((sum, o) => sum + (parseFloat(o.total) || 0), 0);
+  const totalCups = validOrders.reduce((sum, o) => sum + (parseInt(o.quantity) || 1), 0);
 
   const drinkCounts = {};
-  orders.forEach(o => {
+  validOrders.forEach(o => {
     if (o.drink) {
       drinkCounts[o.drink] = (drinkCounts[o.drink] || 0) + (parseInt(o.quantity) || 1);
     }
