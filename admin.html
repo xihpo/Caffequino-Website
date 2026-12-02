@@ -3,189 +3,186 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Staff Admin Portal &amp; KDS — Caffequino</title>
-  <link rel="stylesheet" href="style.css">
+  <meta name="robots" content="noindex">
+  <title>Order Management — Caffequino Staff</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231E1510'/%3E%3Ctext x='16' y='23' font-size='20' text-anchor='middle' fill='%23F3ECE1' font-family='Georgia,serif'%3EC%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Work+Sans:wght@400;500;600&family=Young+Serif&display=swap">
+  <link rel="stylesheet" href="admin.css">
 </head>
 <body>
 
-  <header class="admin-header">
-    <div class="header-content">
-      <div class="brand-container">
-        <svg class="brand-logo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M18 8h1a4 4 0 0 1 0 8h-1"></path>
-          <path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"></path>
-          <line x1="6" y1="1" x2="6" y2="4"></line>
-          <line x1="10" y1="1" x2="10" y2="4"></line>
-          <line x1="14" y1="1" x2="14" y2="4"></line>
-        </svg>
-        <div class="brand-titles">
-          <h1>Caffequino</h1>
-          <p><em>Barista &amp; Staff Admin Portal</em></p>
-        </div>
-      </div>
-
-      <div class="header-nav-cluster">
-        <div class="live-status-pill">
-          <span class="pulse-dot"></span>
-          <span>Bar Open · Live Sync</span>
-        </div>
-        <nav class="admin-nav">
-          <a href="index.html">Home</a>
-          <a href="menu.html">Customer Order</a>
-        </nav>
+  <header class="bar">
+    <div class="bar-inner">
+      <a class="bar-brand" href="index.html"><strong>Caffequino</strong><span>STAFF</span></a>
+      <div class="bar-right">
+        <span class="clock" id="clock" aria-hidden="true"></span>
       </div>
     </div>
   </header>
 
-  <main class="admin-main">
-    <!-- LOGIN SCREEN -->
-    <div id="login-view" class="login-container">
-      <div class="login-card">
-        <div class="login-badge-icon">
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
-        </div>
-        <h2>Barista Authentication</h2>
-        <p>Enter authorized staff credentials to access live kitchen queues and inventory controls.</p>
+  <main>
+    <!-- Sign in -->
+    <div id="login-view" class="login">
+      <h1>Staff sign in</h1>
+      <p>Orders, menu availability and customer notes.</p>
 
-        <div id="login-error" class="error-msg" hidden>Invalid email or password. Please try again.</div>
+      <div id="login-error" class="error-msg" role="alert" hidden>Wrong email or password.</div>
 
-        <form id="login-form">
-          <div class="field">
-            <label for="login-email">Staff Email</label>
-            <input type="email" id="login-email" name="email" placeholder="staff@caffequino.com" required autocomplete="email">
-          </div>
-          <div class="field">
-            <label for="login-password">Password</label>
-            <input type="password" id="login-password" name="password" placeholder="••••••••" required autocomplete="current-password">
-          </div>
-          <button type="submit" class="submit-btn">Authorize Session</button>
-        </form>
-        <div class="demo-credentials">
-          Demo login: <strong>staff@caffequino.com</strong> / <strong>coffee123</strong>
+      <form id="login-form">
+        <div class="field">
+          <label for="login-email">Email</label>
+          <input type="email" id="login-email" name="email" required autocomplete="email">
         </div>
-      </div>
+        <div class="field">
+          <label for="login-password">Password</label>
+          <input type="password" id="login-password" name="password" required autocomplete="current-password">
+          <button type="button" class="show-pw" id="toggle-pw" aria-controls="login-password" aria-pressed="false">Show password</button>
+        </div>
+        <button type="submit" class="btn">Sign in</button>
+      </form>
+      <p class="demo-note">Class demo login: <code>staff@caffequino.com</code> / <code>coffee123</code></p>
     </div>
 
-    <!-- DASHBOARD VIEW -->
+    <!-- Dashboard -->
     <div id="dashboard-view" hidden>
-      <div class="dashboard-toolbar">
-        <div>
-          <h2>Barista Dispatch &amp; Menu Matrix</h2>
-          <p class="toolbar-sub">Real-time order queue management and instant inventory availability toggles.</p>
-        </div>
+      <div class="toolbar">
+        <div><h1>Order management</h1><p class="sub">Orders update automatically.</p></div>
         <div class="toolbar-actions">
-          <button type="button" id="kds-fullscreen-btn" class="kds-tool-btn">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
-            Fullscreen
-          </button>
-          <button type="button" id="sound-toggle-btn" class="kds-tool-btn">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
-            <span id="sound-text">Sound: On</span>
-          </button>
-          <button type="button" id="logout-btn" class="logout-action-btn">Sign Out</button>
+          <button type="button" id="kds-fullscreen-btn" class="tool-btn">Fullscreen</button>
+          <button type="button" id="sound-toggle-btn" class="tool-btn" aria-pressed="true"><span id="sound-text">Sound: On</span></button>
+          <button type="button" id="logout-btn" class="tool-btn signout">Sign out</button>
         </div>
       </div>
 
-      <!-- UNIFIED SHIFT SUMMARY & QUEUE COUNTERS ROW -->
-      <div class="stats-row" aria-live="polite">
-        <div class="stat-card stat-pending">
-          <span class="micro-label">Pending Queue</span>
-          <div id="stat-pending" class="stat-value">0</div>
-        </div>
-        <div class="stat-card stat-brewing">
-          <span class="micro-label">Brewing Now</span>
-          <div id="stat-brewing" class="stat-value">0</div>
-        </div>
-        <div class="stat-card stat-ready">
-          <span class="micro-label">Ready for Pickup</span>
-          <div id="stat-ready" class="stat-value">0</div>
-        </div>
-        <div class="stat-card stat-revenue">
-          <span class="micro-label">Shift Revenue</span>
-          <div id="shift-revenue" class="stat-value primary">PHP 0</div>
-        </div>
-        <div class="stat-card stat-cups">
-          <span class="micro-label">Cups Brewed</span>
-          <div id="shift-cups" class="stat-value">0</div>
-        </div>
-        <div class="stat-card stat-top">
-          <span class="micro-label">Top Pour</span>
-          <div id="shift-topseller" class="stat-value highlight">—</div>
-        </div>
-      </div>
+      <dl class="stats" aria-live="polite">
+        <div class="stat s-pending"><dt>New</dt><dd id="stat-pending" class="stat-value">0</dd></div>
+        <div class="stat s-brewing"><dt>Brewing</dt><dd id="stat-brewing" class="stat-value">0</dd></div>
+        <div class="stat s-ready"><dt>Ready</dt><dd id="stat-ready" class="stat-value">0</dd></div>
+        <div class="stat"><dt>Revenue</dt><dd id="shift-revenue" class="stat-value">PHP 0</dd></div>
+        <div class="stat"><dt>Avg. prep</dt><dd id="shift-prep" class="stat-value">—</dd></div>
+        <div class="stat"><dt>Cups</dt><dd id="shift-cups" class="stat-value">0</dd></div>
+        <div class="stat"><dt>Top seller</dt><dd id="shift-topseller" class="stat-value small">—</dd></div>
+      </dl>
 
       <div id="toast-banner" role="status" aria-live="polite" style="display:none;"></div>
 
-      <!-- BARISTA WORKFLOW TIP -->
-      <div class="workflow-tip-banner">
-        <div class="workflow-tip-content">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0;"><path d="M12 2a7 7 0 0 1 7 7c0 2.38-1.19 4.47-3 5.74V17a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1v-2.26C6.19 13.47 5 11.38 5 9a7 7 0 0 1 7-7z"></path><line x1="9" y1="21" x2="15" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
-          <div>
-            <h4>Barista Workflow Tip</h4>
-            <p>During peak morning rushes, toggle items instantly to "Sold Out" on the right sidebar to synchronize customer ordering in real time.</p>
+      <div class="grid">
+        <section class="panel" aria-labelledby="orders-h">
+          <div class="panel-head">
+            <h2 id="orders-h">Queue<span id="order-count-badge" class="count">0</span></h2>
+            <button type="button" id="clear-completed-btn" class="text-btn">Clear completed</button>
           </div>
-        </div>
-      </div>
 
-      <div class="dashboard-grid">
-        <!-- LEFT COLUMN: Live Orders -->
-        <div class="admin-section">
-          <div class="section-header-row">
-            <div class="title-with-badge">
-              <h3>Live Kitchen Queue</h3>
-              <span id="order-count-badge" class="count-pill">0</span>
+          <label class="sr-only" for="order-search" style="position:absolute;left:-9999px;">Search orders</label>
+          <input type="text" id="order-search" placeholder="Search by name or order number">
+          <div class="filters" id="order-filter-tabs">
+            <button type="button" class="filter-tab active" data-filter="all">All</button>
+            <button type="button" class="filter-tab" data-filter="Pending">New</button>
+            <button type="button" class="filter-tab" data-filter="Brewing">Brewing</button>
+            <button type="button" class="filter-tab" data-filter="Ready">Ready</button>
+            <button type="button" class="filter-tab" data-filter="Cancelled">Cancelled</button>
+          </div>
+
+          <div id="orders-container" class="orders-column"></div>
+        </section>
+
+        <aside>
+          <section class="panel" aria-labelledby="menu-h">
+            <div class="panel-head"><h2 id="menu-h">Menu availability</h2><span class="count" id="soldout-count">All available</span></div>
+            <div id="menu-status-grid"></div>
+          </section>
+
+          <section class="panel" aria-labelledby="fb-h">
+            <div class="panel-head">
+              <h2 id="fb-h">Customer notes<span id="suggestion-count-badge" class="count">0</span></h2>
             </div>
-            <button type="button" id="clear-completed-btn" class="subtle-action-btn">Clear Completed</button>
-          </div>
-
-          <!-- Filters & Search Bar -->
-          <div class="order-controls-stack">
-            <input type="text" id="order-search" placeholder="Filter by customer name or order #..." class="search-input-field">
-            <div class="filter-tabs-cluster" id="order-filter-tabs">
-              <button type="button" class="filter-tab active" data-filter="all">All</button>
-              <button type="button" class="filter-tab" data-filter="Pending">Pending</button>
-              <button type="button" class="filter-tab" data-filter="Brewing">Brewing</button>
-              <button type="button" class="filter-tab" data-filter="Ready">Ready</button>
-              <button type="button" class="filter-tab" data-filter="Cancelled">Cancelled</button>
-            </div>
-          </div>
-
-          <div id="orders-container" class="orders-column">
-            <!-- Dynamically populated via script.js -->
-          </div>
-        </div>
-
-        <!-- RIGHT COLUMN: Menu Status & Customer Suggestions -->
-        <div class="admin-sidebar-stack">
-          <div class="admin-section">
-            <h3>Menu Availability Matrix</h3>
-            <p class="section-desc">Instant inventory toggles. Disables ordering on customer terminals immediately.</p>
-
-            <div class="menu-status-list" id="menu-status-grid">
-              <!-- Populated via script.js -->
-            </div>
-          </div>
-
-          <div class="admin-section">
-            <div class="section-header-row">
-              <h3 style="margin: 0;">Customer Feedback</h3>
-              <span id="suggestion-count-badge" class="count-pill">0</span>
-            </div>
-            <p class="section-desc">Inquiries and flavor requests submitted via the customer portal.</p>
-            <div id="suggestions-container" class="suggestions-scroll-box">
-              <!-- Populated via script.js -->
-            </div>
-          </div>
-        </div>
+            <div id="suggestions-container" class="suggestions-scroll-box"></div>
+          </section>
+        </aside>
       </div>
     </div>
   </main>
 
-  <footer class="admin-footer">
-    <p>© 2026 Caffequino Staff Admin Portal &amp; KDS.</p>
-    <p><a href="index.html">Return to Public Website</a></p>
+  <footer>
+    <span>© 2026 Caffequino</span>
+    <a href="index.html">Back to the website</a>
   </footer>
 
-  <script src="script.js" defer></script>
+  <script src="script.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      var clock = document.getElementById('clock');
+      var fmt = new Intl.DateTimeFormat('en-PH', {
+        timeZone: 'Asia/Manila', weekday: 'short', hour: 'numeric', minute: '2-digit', hour12: true
+      });
+      function tick() { if (clock) clock.textContent = fmt.format(new Date()); }
+      tick();
+      setInterval(tick, 15000);
+
+      setInterval(function () {
+        var dash = document.getElementById('dashboard-view');
+        if (!document.hidden && dash && !dash.hidden && window.renderLiveOrders) window.renderLiveOrders();
+      }, 30000);
+
+      var pw = document.getElementById('login-password'), pwBtn = document.getElementById('toggle-pw');
+      if (pwBtn && pw) {
+        pwBtn.addEventListener('click', function () {
+          var show = pw.type === 'password';
+          pw.type = show ? 'text' : 'password';
+          pwBtn.textContent = show ? 'Hide password' : 'Show password';
+          pwBtn.setAttribute('aria-pressed', String(show));
+        });
+      }
+
+      var grid = document.getElementById('menu-status-grid'), soCount = document.getElementById('soldout-count');
+      if (grid && soCount) {
+        function paintSoldOut() {
+          var n = grid.querySelectorAll('.sold-out-toggle.active').length;
+          soCount.textContent = n ? n + ' sold out' : 'All available';
+        }
+        new MutationObserver(paintSoldOut).observe(grid, { childList: true, subtree: true });
+        paintSoldOut();
+      }
+
+      var fsBtn = document.getElementById('kds-fullscreen-btn');
+      if (fsBtn) {
+        if (!document.documentElement.requestFullscreen) {
+          fsBtn.hidden = true;
+        } else {
+          fsBtn.addEventListener('click', function () {
+            if (document.fullscreenElement) document.exitFullscreen();
+            else document.documentElement.requestFullscreen().catch(function () {});
+          });
+          document.addEventListener('fullscreenchange', function () {
+            fsBtn.textContent = document.fullscreenElement ? 'Exit fullscreen' : 'Fullscreen';
+          });
+        }
+      }
+
+      var soundOn = true;
+      try { soundOn = localStorage.getItem('caffequino_sound') !== 'off'; } catch (e) {}
+      var soundBtn = document.getElementById('sound-toggle-btn');
+      var soundText = document.getElementById('sound-text');
+      if (soundBtn && soundText) {
+        function paintSound() {
+          soundText.textContent = soundOn ? 'Sound: On' : 'Sound: Off';
+          soundBtn.setAttribute('aria-pressed', String(soundOn));
+        }
+        paintSound();
+        var origBeep = window.playBeep;
+        if (typeof origBeep === 'function') {
+          window.playBeep = function () { if (soundOn) origBeep(); };
+        }
+        soundBtn.addEventListener('click', function () {
+          soundOn = !soundOn;
+          try { localStorage.setItem('caffequino_sound', soundOn ? 'on' : 'off'); } catch (e) {}
+          paintSound();
+          if (soundOn && window.playBeep) window.playBeep();
+        });
+      }
+    });
+  </script>
 </body>
 </html>

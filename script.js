@@ -80,23 +80,12 @@
 
     const isStaffPortal = document.getElementById('login-view') || document.getElementById('dashboard-view');
 
-    document.querySelectorAll('nav').forEach(nav => {
-      // Add "My Orders" link on customer pages
-      if (!isStaffPortal && !nav.querySelector('a[href*="menu.html"] ~ a') && !nav.querySelector('.nav-orders-link')) {
-        const myOrdersLink = document.createElement('a');
-        myOrdersLink.href = '#';
-        myOrdersLink.className = 'nav-orders-link';
-        myOrdersLink.textContent = 'My Orders';
-        myOrdersLink.onclick = (e) => {
-          e.preventDefault();
-          const trackerBtn = getEl('open-tracker-link');
-          if (trackerBtn) trackerBtn.click();
-        };
-        nav.appendChild(myOrdersLink);
-      }
+    // Keep navigation hrefs functional
 
-      // Add theme toggle
-      if (!nav.querySelector('.theme-toggle-btn')) {
+    // Add theme toggle to nav or bar-right across all pages
+    const containers = document.querySelectorAll('nav, .bar-right');
+    containers.forEach(container => {
+      if (!container.querySelector('.theme-toggle-btn')) {
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'theme-toggle-btn';
@@ -109,7 +98,7 @@
           localStorage.setItem('caffequino_theme', darkActive ? 'dark' : 'light');
           document.querySelectorAll('.theme-toggle-btn').forEach(b => renderThemeBtnContent(b, darkActive));
         });
-        nav.appendChild(btn);
+        container.appendChild(btn);
       }
     });
   }
@@ -1130,7 +1119,7 @@ function renderLiveOrders() {
   });
 
   if (filtered.length === 0) {
-    container.innerHTML = `<div style="text-align: center; color: #7A5C48; padding: 30px; background: #FAF6F0; border-radius: 12px; border: 1px dashed #E6DDD0;">No matching orders found.</div>`;
+    container.innerHTML = `<div style="text-align: center; color: var(--ink-soft); padding: 30px; background: var(--panel); border: 1px dashed var(--rule);">No matching orders found.</div>`;
     return;
   }
 
@@ -1140,6 +1129,7 @@ function renderLiveOrders() {
     const ordNum = order.orderNo || (101 + idx);
     const ageMins = order.createdAt ? (Date.now() - order.createdAt) / 60000 : 0;
     const isAging = (status === 'Pending' || status === 'Brewing') && ageMins > 10;
+    const isReadyAging = status === 'Ready' && ageMins > 5;
 
     let statusClass = 'status-pending';
     if (status === 'Brewing') statusClass = 'status-brewing';
@@ -1148,34 +1138,105 @@ function renderLiveOrders() {
 
     if (isAging) statusClass += ' status-aging';
 
+    let tagHtml = '';
+    if (isAging) tagHtml = '<span class="status-badge" style="border-color:var(--danger);color:var(--danger);margin-right:6px;">Overdue</span>';
+    else if (isReadyAging) tagHtml = `<span class="status-badge" style="border-color:var(--danger);color:var(--danger);margin-right:6px;">Waiting ${Math.floor(ageMins)}m</span>`;
+
+    const paymentMethod = order.paymentMethod || 'Cash';
+    const isCashless = paymentMethod === 'GCash' || paymentMethod === 'Maya';
+    const paymentVerified = order.paymentVerified;
+
+    let paymentLine = '';
+    if (paymentMethod === 'Cash') {
+      paymentLine = `<br><small>Cash. Collect PHP ${order.total} at handover.</small>`;
+    } else if (isCashless) {
+      if (paymentVerified) {
+        paymentLine = `<br><small>${escapeHtml(paymentMethod)}, ref ${escapeHtml(order.ref || order.ref_number || 'N/A')}: verified</small>`;
+      } else {
+        paymentLine = `<br><small style="color: var(--pending); font-weight: 500;">${escapeHtml(paymentMethod)}, ref ${escapeHtml(order.ref || order.ref_number || 'N/A')}: not verified yet</small>`;
+      }
+    }
+
+    // 4 segments: Received / Brewing / Ready / Handed over
+    const stNum = status === 'Pending' ? 1 : status === 'Brewing' ? 2 : status === 'Ready' ? 3 : status === 'Completed' ? 4 : 0;
+    const seg1 = stNum >= 1 ? 'done' : '';
+    const seg2 = stNum === 2 ? 'current' : stNum > 2 ? 'done' : '';
+    const seg3 = stNum === 3 ? 'current' : stNum > 3 ? 'done' : '';
+    const seg4 = stNum === 4 ? 'current' : '';
+
+    let primaryAction = '';
+    if (status === 'Pending') {
+      if (isCashless && !paymentVerified) {
+        primaryAction = `<button type="button" class="action-btn" onclick="verifyPayment(${idx})">Verify payment</button>`;
+      } else {
+        primaryAction = `<button type="button" class="action-btn" onclick="updateOrderStatus(${idx}, 'Brewing')">Start brewing</button>`;
+      }
+    } else if (status === 'Brewing') {
+      primaryAction = `<button type="button" class="action-btn" onclick="updateOrderStatus(${idx}, 'Ready')">Mark ready</button>`;
+    } else if (status === 'Ready') {
+      primaryAction = `<button type="button" class="action-btn" onclick="updateOrderStatus(${idx}, 'Completed')">${isCashless ? 'Hand over' : 'Collect PHP ' + order.total + ' & hand over'}</button>`;
+    } else if (status === 'Completed') {
+      primaryAction = `<button type="button" class="action-btn" onclick="completeOrder(${idx})">Remove</button>`;
+    } else if (status === 'Cancelled') {
+      primaryAction = `<button type="button" class="action-btn" onclick="updateOrderStatus(${idx}, 'Pending')">Reopen</button>`;
+    }
+
+    let secondaryActions = '';
+    if (status === 'Brewing' || status === 'Ready') {
+      const prev = status === 'Ready' ? 'Brewing' : 'Pending';
+      secondaryActions += `<button type="button" class="text-link-btn" onclick="stepBack(${idx}, '${prev}')">Back a step</button>`;
+    }
+    if (status === 'Pending' || status === 'Brewing') {
+      secondaryActions += `
+        <details class="cancel-details">
+          <summary>Cancel order</summary>
+          <div class="cancel-reasons">
+            <button type="button" class="cancel-reason-btn" onclick="cancelOrder(${idx}, 'Out of stock')">Out of stock</button>
+            <button type="button" class="cancel-reason-btn" onclick="cancelOrder(${idx}, 'Payment not received')">Payment not received</button>
+            <button type="button" class="cancel-reason-btn" onclick="cancelOrder(${idx}, 'Customer request')">Customer request</button>
+          </div>
+        </details>
+      `;
+    }
+
+    if (order.cancelReason) {
+      paymentLine += `<br><small style="color: var(--danger);">Cancelled: ${escapeHtml(order.cancelReason)}</small>`;
+    }
+
     return `
       <div class="order-card ${statusClass}" data-order-index="${idx}">
         <div style="flex: 1; min-width: 0;">
           <div class="order-card-header">
             <div>
-              <span class="micro-label">Order #${ordNum} • PHP ${order.total} ${order.createdAt ? '• ' + formatAge(order.createdAt) : ''} ${isAging ? '[Aging]' : ''}</span>
-              <h4 class="order-customer">${order.name} (${order.orderType})</h4>
+              <span class="micro-label">Order #${ordNum} • PHP ${escapeHtml(order.total)} ${order.createdAt ? '• ' + formatAge(order.createdAt) : ''}</span>
+              <h4 class="order-customer">${escapeHtml(order.name)} <span class="order-type">(${escapeHtml(order.orderType)})</span></h4>
             </div>
-            <span class="status-badge">${status}</span>
+            <div style="display: flex; align-items: center;">
+              ${tagHtml}
+              <span class="status-badge">${status === 'Pending' ? 'New' : status}</span>
+            </div>
           </div>
           <div class="order-items-list">
-            <strong>${order.quantity}× ${order.drink}</strong> (${order.sizeName}, ${order.milk}, ${order.sugar})
-            ${order.paymentMethod && order.paymentMethod !== 'Cash' ? `<br><small>Payment: ${order.paymentMethod} (Ref: ${order.ref || order.ref_number || 'N/A'})</small>` : ''}
-            ${order.instructions ? `<br><small>Note: ${order.instructions}</small>` : ''}
+            <strong>${escapeHtml(order.quantity)}× ${escapeHtml(order.drink)}</strong> (${escapeHtml(order.sizeName)}, ${escapeHtml(order.milk)}, ${escapeHtml(order.sugar)})
+            ${paymentLine}
+            ${order.instructions ? `<br><small>Note: ${escapeHtml(order.instructions)}</small>` : ''}
+          </div>
+          <div class="order-progress-bar">
+            <div class="progress-seg ${seg1}">Received</div>
+            <div class="progress-seg ${seg2}">Brewing</div>
+            <div class="progress-seg ${seg3}">Ready</div>
+            <div class="progress-seg ${seg4}">Handed over</div>
           </div>
         </div>
         <div class="order-actions">
-          <select class="status-select" onchange="updateOrderStatus(${idx}, this.value)" aria-label="Order status">
-            ${['Pending', 'Brewing', 'Ready', 'Completed', 'Cancelled'].map(s => `<option value="${s}" ${s === status ? 'selected' : ''}>${s}</option>`).join('')}
-          </select>
-          <button type="button" class="action-btn btn-done" onclick="completeOrder(${idx})">${status === 'Completed' ? 'Clear' : 'Done'}</button>
+          ${primaryAction}
+          ${secondaryActions}
         </div>
       </div>
     `;
   }).join('');
 }
 
-// Single source of truth for the summary counters, so they survive empty/filtered views too.
 function renderStats(orders) {
   const statPending = document.getElementById('stat-pending');
   const statBrewing = document.getElementById('stat-brewing');
@@ -1184,10 +1245,17 @@ function renderStats(orders) {
   if (statBrewing) statBrewing.textContent = orders.filter(o => o.status === 'Brewing').length;
   if (statReady) statReady.textContent = orders.filter(o => o.status === 'Ready').length;
 
-  // Shift summary calculations
   const validOrders = orders.filter(o => o.status !== 'Cancelled');
   const totalRevenue = validOrders.reduce((sum, o) => sum + (parseFloat(o.total) || 0), 0);
   const totalCups = validOrders.reduce((sum, o) => sum + (parseInt(o.quantity) || 1), 0);
+
+  const readyReached = orders.filter(o => o.readyAt && o.createdAt);
+  let avgPrep = '—';
+  if (readyReached.length > 0) {
+    const minsSum = readyReached.reduce((acc, o) => acc + (o.readyAt - o.createdAt) / 60000, 0);
+    const avgMins = Math.round(minsSum / readyReached.length);
+    avgPrep = avgMins + 'm';
+  }
 
   const drinkCounts = {};
   validOrders.forEach(o => {
@@ -1205,52 +1273,77 @@ function renderStats(orders) {
   }
 
   const shiftRevEl = document.getElementById('shift-revenue');
+  const shiftPrepEl = document.getElementById('shift-prep');
   const shiftCupsEl = document.getElementById('shift-cups');
   const shiftTopEl = document.getElementById('shift-topseller');
   if (shiftRevEl) shiftRevEl.textContent = `PHP ${totalRevenue.toLocaleString()}`;
+  if (shiftPrepEl) shiftPrepEl.textContent = avgPrep;
   if (shiftCupsEl) shiftCupsEl.textContent = totalCups;
   if (shiftTopEl) shiftTopEl.textContent = topSeller;
 }
 
 window.renderLiveOrders = renderLiveOrders;
 
-// customer menu.html reads status from the same key to show order progress
-
-window.completeOrder = function(index) {
+window.verifyPayment = function(index) {
   let orders = [];
-  try {
-    orders = JSON.parse(localStorage.getItem('caffequino_orders') || '[]');
-  } catch (e) {
-    orders = [];
-  }
+  try { orders = JSON.parse(localStorage.getItem('caffequino_orders') || '[]'); } catch (e) {}
   if (orders[index]) {
-    // If already completed, remove it; otherwise mark as Completed
-    if (orders[index].status === 'Completed') {
-      orders.splice(index, 1);
-    } else {
-      orders[index].status = 'Completed';
-    }
+    orders[index].paymentVerified = true;
+    orders[index].verifiedAt = Date.now();
     localStorage.setItem('caffequino_orders', JSON.stringify(orders));
     renderLiveOrders();
   }
 };
 
-window.removeOrder = window.completeOrder;
+window.stepBack = function(index, prevStatus) {
+  let orders = [];
+  try { orders = JSON.parse(localStorage.getItem('caffequino_orders') || '[]'); } catch (e) {}
+  if (orders[index]) {
+    orders[index].status = prevStatus;
+    localStorage.setItem('caffequino_orders', JSON.stringify(orders));
+    renderLiveOrders();
+  }
+};
+
+window.cancelOrder = function(index, reason) {
+  let orders = [];
+  try { orders = JSON.parse(localStorage.getItem('caffequino_orders') || '[]'); } catch (e) {}
+  if (orders[index]) {
+    orders[index].status = 'Cancelled';
+    orders[index].cancelReason = reason;
+    orders[index].cancelledAt = Date.now();
+    localStorage.setItem('caffequino_orders', JSON.stringify(orders));
+    renderLiveOrders();
+  }
+};
 
 window.updateOrderStatus = function(index, newStatus) {
   let orders = [];
-  try {
-    orders = JSON.parse(localStorage.getItem('caffequino_orders') || '[]');
-  } catch (e) {
-    orders = [];
-  }
-
+  try { orders = JSON.parse(localStorage.getItem('caffequino_orders') || '[]'); } catch (e) {}
   if (orders[index]) {
     orders[index].status = newStatus;
+    const now = Date.now();
+    if (newStatus === 'Brewing' && !orders[index].startedAt) orders[index].startedAt = now;
+    if (newStatus === 'Ready' && !orders[index].readyAt) orders[index].readyAt = now;
+    if (newStatus === 'Completed' && !orders[index].completedAt) orders[index].completedAt = now;
     localStorage.setItem('caffequino_orders', JSON.stringify(orders));
     renderLiveOrders();
-    // same-tab edits do not fire the `storage` event, so refresh any other tab ourselves
     renderStats(orders);
+  }
+};
+
+window.completeOrder = function(index) {
+  let orders = [];
+  try { orders = JSON.parse(localStorage.getItem('caffequino_orders') || '[]'); } catch (e) {}
+  if (orders[index]) {
+    if (orders[index].status === 'Completed') {
+      orders.splice(index, 1);
+    } else {
+      orders[index].status = 'Completed';
+      orders[index].completedAt = Date.now();
+    }
+    localStorage.setItem('caffequino_orders', JSON.stringify(orders));
+    renderLiveOrders();
   }
 };
 
