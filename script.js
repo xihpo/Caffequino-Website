@@ -127,7 +127,7 @@
     let orders = [];
     try { orders = JSON.parse(localStorage.getItem('caffequino_orders') || '[]'); } catch (e) {}
 
-    const myOrders = orders.filter(o => myIds.includes(o.id) && o.status !== 'Completed');
+    const myOrders = orders.filter(o => myIds.includes(o.id) && o.status !== 'Completed' && o.status !== 'Cancelled');
     updateTrackerBadge();
 
     if (myOrders.length === 0) {
@@ -137,9 +137,9 @@
 
     trackerElements.list.innerHTML = myOrders.slice().reverse().map(order => {
       const status = order.status || 'Pending';
-      const canCancel = status === 'Pending';
+      const canCancel = status === 'Pending' || status === 'Awaiting Payment';
 
-      const pendingOrBrewingOrders = orders.filter(o => o.status === 'Pending' || o.status === 'Brewing');
+      const pendingOrBrewingOrders = orders.filter(o => o.status === 'Awaiting Payment' || o.status === 'Pending' || o.status === 'Brewing');
       const orderIndex = pendingOrBrewingOrders.findIndex(o => o.id === order.id);
 
       let queueText = '';
@@ -150,6 +150,9 @@
       } else if (status === 'Brewing') {
         queueText = 'Brewing now — almost ready!';
         ewtMinutes = 2;
+      } else if (status === 'Awaiting Payment') {
+        queueText = 'Waiting for payment verification';
+        ewtMinutes = 0;
       } else if (orderIndex !== -1) {
         const aheadCount = orderIndex;
         ewtMinutes = (aheadCount + 1) * 3;
@@ -158,15 +161,16 @@
         queueText = 'In queue';
       }
 
-      const stage1Active = status === 'Pending' || status === 'Brewing' || status === 'Ready';
-      const stage2Active = status === 'Brewing' || status === 'Ready';
-      const stage3Active = status === 'Ready';
+      const stage1Active = status === 'Awaiting Payment' || status === 'Pending' || status === 'Brewing' || status === 'Ready';
+      const stage2Active = status === 'Pending' || status === 'Brewing' || status === 'Ready';
+      const stage3Active = status === 'Brewing' || status === 'Ready';
+      const stage4Active = status === 'Ready';
 
       return `
         <div style="background: #FAF6F0; border: 1px solid #E6DDD0; border-radius: 14px; padding: 16px; margin-bottom: 14px; display: flex; flex-direction: column; gap: 12px; box-shadow: 0 2px 8px rgba(44,26,18,0.06);">
           <div style="display: flex; justify-content: space-between; align-items: center;">
             <span style="font-weight: 700; color: #3D2516; font-family: 'Fraunces', serif; font-size: 1.1em;">Order #${order.orderNo || 101} — ${order.drink} (${order.quantity}x)</span>
-            <span style="font-size: 0.8em; padding: 3px 10px; border-radius: 8px; font-weight: 700; background: ${status === 'Ready' ? '#C8E6C9; color: #0F5132;' : status === 'Brewing' ? '#CFF4FC; color: #055160;' : '#FFE5D0; color: #8F4800;'}">${status}</span>
+            <span style="font-size: 0.8em; padding: 3px 10px; border-radius: 8px; font-weight: 700; background: ${status === 'Ready' ? '#C8E6C9; color: #0F5132;' : status === 'Brewing' ? '#CFF4FC; color: #055160;' : status === 'Awaiting Payment' ? '#FFE0B2; color: #E65100;' : '#FFE5D0; color: #8F4800;'}">${status}</span>
           </div>
           <div style="font-size: 0.85em; color: #7A5C48;">
             ${order.sizeName || 'Regular'}, ${order.milk || 'Whole Milk'}, Sugar: ${order.sugar || 'Normal'}
@@ -174,16 +178,21 @@
 
           <div style="display: flex; align-items: center; justify-content: space-between; background: #FFF; border: 1px solid #E6DDD0; border-radius: 10px; padding: 10px 14px; margin-top: 4px;">
             <div style="text-align: center; flex: 1; opacity: ${stage1Active ? '1' : '0.4'};">
-              <div style="font-size: 0.85em; font-weight: 700;">[Queue]</div>
-              <div style="font-size: 0.75em; font-weight: 700; color: #3D2516; margin-top: 2px;">Pending</div>
+              <div style="font-size: 0.85em; font-weight: 700;">[Payment]</div>
+              <div style="font-size: 0.75em; font-weight: 700; color: #3D2516; margin-top: 2px;">Awaiting</div>
             </div>
             <div style="flex: 0 0 24px; text-align: center; color: #B86B35; font-weight: bold;">➔</div>
             <div style="text-align: center; flex: 1; opacity: ${stage2Active ? '1' : '0.4'};">
+              <div style="font-size: 0.85em; font-weight: 700;">[Queue]</div>
+              <div style="font-size: 0.75em; font-weight: 700; color: #3D2516; margin-top: 2px;">Received</div>
+            </div>
+            <div style="flex: 0 0 24px; text-align: center; color: #B86B35; font-weight: bold;">➔</div>
+            <div style="text-align: center; flex: 1; opacity: ${stage3Active ? '1' : '0.4'};">
               <div style="font-size: 0.85em; font-weight: 700;">[Brew]</div>
               <div style="font-size: 0.75em; font-weight: 700; color: #3D2516; margin-top: 2px;">Brewing</div>
             </div>
             <div style="flex: 0 0 24px; text-align: center; color: #B86B35; font-weight: bold;">➔</div>
-            <div style="text-align: center; flex: 1; opacity: ${stage3Active ? '1' : '0.4'};">
+            <div style="text-align: center; flex: 1; opacity: ${stage4Active ? '1' : '0.4'};">
               <div style="font-size: 0.85em; font-weight: 700;">[Ready]</div>
               <div style="font-size: 0.75em; font-weight: 700; color: #3D2516; margin-top: 2px;">Pickup</div>
             </div>
@@ -522,6 +531,13 @@
         document.body.appendChild(trackerModalDiv);
       }
 
+      // Refresh tracker cache — elements above were created after the top-level cache ran
+      trackerElements.count = getEl('tracker-count');
+      trackerElements.list = getEl('tracker-orders-list');
+      trackerElements.modal = getEl('tracker-modal');
+      trackerElements.close = getEl('tracker-close');
+      trackerElements.openBtn = getEl('open-tracker-link');
+
       // Bind Tracker UI
       const openBtn = getEl('open-tracker-link');
       const modal = getEl('tracker-modal');
@@ -710,6 +726,7 @@ orderElements.trackLiveBtn?.addEventListener('click', () => {
       const paymentMethod = state.paymentMethod || 'Cash';
       const refNumber = paymentMethod !== 'Cash' ? (data.get('ref_number') || '').trim() : '';
 
+      const isCashless = paymentMethod === 'GCash' || paymentMethod === 'Maya';
       const newOrder = {
         id: Date.now(),
         orderNo: nextNo,
@@ -725,7 +742,7 @@ orderElements.trackLiveBtn?.addEventListener('click', () => {
         paymentMethod: paymentMethod,
         ref_number: refNumber,
         instructions: data.get('notes') || data.get('instructions') || '',
-        status: 'Pending'
+        status: isCashless ? 'Awaiting Payment' : 'Pending'
       };
 
       localStorage.setItem('caffequino_next_orderno', nextNo + 1);
@@ -1143,7 +1160,8 @@ function renderLiveOrders() {
     const isReadyAging = status === 'Ready' && ageMins > 5;
 
     let statusClass = 'status-pending';
-    if (status === 'Brewing') statusClass = 'status-brewing';
+    if (status === 'Awaiting Payment') statusClass = 'status-awaiting';
+    else if (status === 'Brewing') statusClass = 'status-brewing';
     else if (status === 'Ready') statusClass = 'status-ready';
     else if (status === 'Completed' || status === 'Cancelled') statusClass = 'status-completed';
 
@@ -1168,20 +1186,23 @@ function renderLiveOrders() {
       }
     }
 
-    // 4 segments: Received / Brewing / Ready / Handed over
-    const stNum = status === 'Pending' ? 1 : status === 'Brewing' ? 2 : status === 'Ready' ? 3 : status === 'Completed' ? 4 : 0;
+    // 5 segments: Received / Awaiting Payment / Brewing / Ready / Handed over
+    const stNum = status === 'Awaiting Payment' ? 1
+      : status === 'Pending' ? 2
+      : status === 'Brewing' ? 3
+      : status === 'Ready' ? 4
+      : status === 'Completed' ? 5 : 0;
     const seg1 = stNum >= 1 ? 'done' : '';
     const seg2 = stNum === 2 ? 'current' : stNum > 2 ? 'done' : '';
     const seg3 = stNum === 3 ? 'current' : stNum > 3 ? 'done' : '';
-    const seg4 = stNum === 4 ? 'current' : '';
+    const seg4 = stNum === 4 ? 'current' : stNum > 4 ? 'done' : '';
+    const seg5 = stNum === 5 ? 'current' : '';
 
     let primaryAction = '';
-    if (status === 'Pending') {
-      if (isCashless && !paymentVerified) {
-        primaryAction = `<button type="button" class="action-btn" onclick="verifyPayment(${idx})">Verify payment</button>`;
-      } else {
-        primaryAction = `<button type="button" class="action-btn" onclick="updateOrderStatus(${idx}, 'Brewing')">Start brewing</button>`;
-      }
+    if (status === 'Awaiting Payment') {
+      primaryAction = `<button type="button" class="action-btn" onclick="verifyPayment(${idx})">Done paying</button>`;
+    } else if (status === 'Pending') {
+      primaryAction = `<button type="button" class="action-btn" onclick="updateOrderStatus(${idx}, 'Brewing')">Start brewing</button>`;
     } else if (status === 'Brewing') {
       primaryAction = `<button type="button" class="action-btn" onclick="updateOrderStatus(${idx}, 'Ready')">Mark ready</button>`;
     } else if (status === 'Ready') {
@@ -1197,7 +1218,7 @@ function renderLiveOrders() {
       const prev = status === 'Ready' ? 'Brewing' : 'Pending';
       secondaryActions += `<button type="button" class="text-link-btn" onclick="stepBack(${idx}, '${prev}')">Back a step</button>`;
     }
-    if (status === 'Pending' || status === 'Brewing') {
+    if (status === 'Awaiting Payment' || status === 'Pending' || status === 'Brewing') {
       secondaryActions += `
         <details class="cancel-details">
           <summary>Cancel order</summary>
@@ -1233,10 +1254,11 @@ function renderLiveOrders() {
             ${order.instructions ? `<br><small>Note: ${escapeHtml(order.instructions)}</small>` : ''}
           </div>
           <div class="order-progress-bar">
-            <div class="progress-seg ${seg1}">Received</div>
-            <div class="progress-seg ${seg2}">Brewing</div>
-            <div class="progress-seg ${seg3}">Ready</div>
-            <div class="progress-seg ${seg4}">Handed over</div>
+            <div class="progress-seg ${seg1}">Awaiting Payment</div>
+            <div class="progress-seg ${seg2}">Received</div>
+            <div class="progress-seg ${seg3}">Brewing</div>
+            <div class="progress-seg ${seg4}">Ready</div>
+            <div class="progress-seg ${seg5}">Handed over</div>
           </div>
         </div>
         <div class="order-actions">
@@ -1249,9 +1271,11 @@ function renderLiveOrders() {
 }
 
 function renderStats(orders) {
+  const statAwaiting = document.getElementById('stat-awaiting');
   const statPending = document.getElementById('stat-pending');
   const statBrewing = document.getElementById('stat-brewing');
   const statReady = document.getElementById('stat-ready');
+  if (statAwaiting) statAwaiting.textContent = orders.filter(o => o.status === 'Awaiting Payment').length;
   if (statPending) statPending.textContent = orders.filter(o => !o.status || o.status === 'Pending').length;
   if (statBrewing) statBrewing.textContent = orders.filter(o => o.status === 'Brewing').length;
   if (statReady) statReady.textContent = orders.filter(o => o.status === 'Ready').length;
@@ -1301,6 +1325,11 @@ window.verifyPayment = function(index) {
   if (orders[index]) {
     orders[index].paymentVerified = true;
     orders[index].verifiedAt = Date.now();
+    // Verified cashless orders enter the queue
+    if (orders[index].status === 'Awaiting Payment') {
+      orders[index].status = 'Pending';
+      orders[index].createdAt = Date.now();
+    }
     localStorage.setItem('caffequino_orders', JSON.stringify(orders));
     renderLiveOrders();
   }

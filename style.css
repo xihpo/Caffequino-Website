@@ -2910,6 +2910,14 @@ body.dark-mode .stat-card {
 .stat-card.stat-pending .micro-label,
 .stat-card.stat-pending .stat-value { color: #856404; }
 
+.stat-card.stat-awaiting {
+  border-color: #FFCC80;
+  background: linear-gradient(180deg, #FFFDF9 0%, #FFF3E0 100%);
+}
+.stat-card.stat-awaiting::before { background: #FF9800; }
+.stat-card.stat-awaiting .micro-label,
+.stat-card.stat-awaiting .stat-value { color: #E65100; }
+
 .stat-card.stat-brewing {
   border-color: #BBDEFB;
   background: linear-gradient(180deg, #FFFDF9 0%, #E3F2FD 100%);
@@ -2936,6 +2944,13 @@ body.dark-mode .stat-card.stat-pending {
 }
 body.dark-mode .stat-card.stat-pending .micro-label,
 body.dark-mode .stat-card.stat-pending .stat-value { color: #FFD54F; }
+
+body.dark-mode .stat-card.stat-awaiting {
+  background: rgba(255, 152, 0, 0.06);
+  border-color: rgba(255, 152, 0, 0.25);
+}
+body.dark-mode .stat-card.stat-awaiting .micro-label,
+body.dark-mode .stat-card.stat-awaiting .stat-value { color: #FFB74D; }
 
 body.dark-mode .stat-card.stat-brewing {
   background: rgba(2, 136, 209, 0.06);
@@ -3258,6 +3273,12 @@ body.dark-mode .filter-tab.active {
   border-color: #FFE0B2;
 }
 .order-card.status-pending::before { background: #FFC107; }
+
+.order-card.status-awaiting {
+  background: linear-gradient(180deg, #FFFDF9 0%, #FFF3E0 100%);
+  border-color: #FFCC80;
+}
+.order-card.status-awaiting::before { background: #FF9800; }
 
 .order-card.status-brewing {
   background: linear-gradient(180deg, #FFFDF9 0%, #E3F2FD 100%);

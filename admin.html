@@ -1,3 +1,4 @@
+<!---------Account name: staff1 Password: admin123-------->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -66,7 +67,7 @@
       <div class="toolbar">
         <div class="toolbar-left">
           <h1>Order management</h1>
-          <p class="subtitle">Live queue, menu availability and customer notes.</p>
+          <p class="subtitle">Live queue and menu availability.</p>
         </div>
         <div class="toolbar-right">
           <button type="button" id="kds-fullscreen-btn" class="btn btn-outline">Fullscreen</button>
@@ -77,6 +78,10 @@
 
       <!-- Stat strip -->
       <div class="stat-strip" aria-live="polite">
+        <div class="stat-cell stat-awaiting">
+          <dt>Awaiting</dt>
+          <dd id="stat-awaiting" class="stat-value">0</dd>
+        </div>
         <div class="stat-cell stat-pending">
           <dt>New</dt>
           <dd id="stat-pending" class="stat-value">0</dd>
@@ -123,6 +128,7 @@
 
           <div class="filters" id="order-filter-tabs">
             <button type="button" class="filter-tab active" data-filter="all">All</button>
+            <button type="button" class="filter-tab" data-filter="Awaiting Payment">Awaiting Payment</button>
             <button type="button" class="filter-tab" data-filter="Pending">New</button>
             <button type="button" class="filter-tab" data-filter="Brewing">Brewing</button>
             <button type="button" class="filter-tab" data-filter="Ready">Ready</button>
@@ -132,7 +138,7 @@
           <div id="orders-container" class="orders-column"></div>
         </section>
 
-        <!-- RIGHT: Menu availability + Customer notes -->
+        <!-- RIGHT: Menu availability -->
         <aside>
           <section class="panel" aria-labelledby="menu-h">
             <div class="panel-head">
@@ -142,12 +148,6 @@
             <div id="menu-status-grid"></div>
           </section>
 
-          <section class="panel" aria-labelledby="fb-h">
-            <div class="panel-head">
-              <h2 id="fb-h">Customer notes <span id="suggestion-count-badge" class="count">0</span></h2>
-            </div>
-            <div id="suggestions-container" class="suggestions-scroll-box"></div>
-          </section>
         </aside>
       </div>
     </div>
