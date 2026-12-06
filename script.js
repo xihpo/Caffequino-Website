@@ -766,7 +766,6 @@ orderElements.trackLiveBtn?.addEventListener('click', () => {
 
         rows.forEach(([k, v]) => {
           const row = document.createElement('div');
-          row.className = 'bd-row';
           const dt = document.createElement('span'); dt.textContent = k;
           const dd = document.createElement('span'); dd.textContent = v;
           row.append(dt, dd);
