@@ -8,75 +8,119 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231E1510'/%3E%3Ctext x='16' y='23' font-size='20' text-anchor='middle' fill='%23F3ECE1' font-family='Georgia,serif'%3EC%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Work+Sans:wght@400;500;600&family=Young+Serif&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Young+Serif&family=Work+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
   <link rel="stylesheet" href="admin.css">
 </head>
 <body>
 
-  <header class="bar">
-    <div class="bar-inner">
-      <a class="bar-brand" href="index.html"><strong>Caffequino</strong><span>STAFF</span></a>
-      <div class="bar-right">
-        <span class="clock" id="clock" aria-hidden="true"></span>
+  <header class="admin-header">
+    <div class="admin-brand">
+      <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#FFFDF9" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M18 8h1a4 4 0 0 1 0 8h-1"></path>
+        <path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"></path>
+        <line x1="6" y1="1" x2="6" y2="4"></line>
+        <line x1="10" y1="1" x2="10" y2="4"></line>
+        <line x1="14" y1="1" x2="14" y2="4"></line>
+      </svg>
+      <div class="admin-brand-text">
+        <h1>Caffequino</h1>
+        <p class="admin-tagline"><em>Where every cup tells a story.</em></p>
       </div>
+      <nav aria-label="Display"></nav>
     </div>
   </header>
 
   <main>
-    <!-- Sign in -->
-    <div id="login-view" class="login">
-      <h1>Staff sign in</h1>
-      <p>Orders, menu availability and customer notes.</p>
-
+    <!-- 3. Sign-in view -->
+    <div id="login-view" class="login-view">
+      <h2>Staff sign in</h2>
       <div id="login-error" class="error-msg" role="alert" hidden>Wrong email or password.</div>
-
       <form id="login-form">
         <div class="field">
-          <label for="login-email">Email</label>
-          <input type="email" id="login-email" name="email" required autocomplete="email">
+          <label for="login-name">Name</label>
+          <input type="text" id="login-name" name="name" required autocomplete="username">
         </div>
         <div class="field">
           <label for="login-password">Password</label>
           <input type="password" id="login-password" name="password" required autocomplete="current-password">
-          <button type="button" class="show-pw" id="toggle-pw" aria-controls="login-password" aria-pressed="false">Show password</button>
+          <button type="button" class="show-pw" id="toggle-pw" aria-controls="login-password" aria-pressed="false" aria-label="Show password">
+            <svg class="pw-eye pw-eye-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+              <circle cx="12" cy="12" r="3"></circle>
+            </svg>
+            <svg class="pw-eye pw-eye-closed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"></path>
+              <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"></path>
+              <path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"></path>
+              <line x1="1" y1="1" x2="23" y2="23"></line>
+            </svg>
+          </button>
         </div>
-        <button type="submit" class="btn">Sign in</button>
+        <button type="submit" class="btn btn-accent">Sign in</button>
       </form>
-      <p class="demo-note">Class demo login: <code>staff@caffequino.com</code> / <code>coffee123</code></p>
     </div>
 
-    <!-- Dashboard -->
+    <!-- 4. Dashboard view -->
     <div id="dashboard-view" hidden>
+      <!-- Toolbar -->
       <div class="toolbar">
-        <div><h1>Order management</h1><p class="sub">Orders update automatically.</p></div>
-        <div class="toolbar-actions">
-          <button type="button" id="kds-fullscreen-btn" class="tool-btn">Fullscreen</button>
-          <button type="button" id="sound-toggle-btn" class="tool-btn" aria-pressed="true"><span id="sound-text">Sound: On</span></button>
-          <button type="button" id="logout-btn" class="tool-btn signout">Sign out</button>
+        <div class="toolbar-left">
+          <h1>Order management</h1>
+          <p class="subtitle">Live queue, menu availability and customer notes.</p>
+        </div>
+        <div class="toolbar-right">
+          <button type="button" id="kds-fullscreen-btn" class="btn btn-outline">Fullscreen</button>
+          <button type="button" id="sound-toggle-btn" class="btn btn-outline" aria-pressed="true"><span id="sound-text">Sound: On</span></button>
+          <button type="button" id="logout-btn" class="btn btn-outline">Sign out</button>
         </div>
       </div>
 
-      <dl class="stats" aria-live="polite">
-        <div class="stat s-pending"><dt>New</dt><dd id="stat-pending" class="stat-value">0</dd></div>
-        <div class="stat s-brewing"><dt>Brewing</dt><dd id="stat-brewing" class="stat-value">0</dd></div>
-        <div class="stat s-ready"><dt>Ready</dt><dd id="stat-ready" class="stat-value">0</dd></div>
-        <div class="stat"><dt>Revenue</dt><dd id="shift-revenue" class="stat-value">PHP 0</dd></div>
-        <div class="stat"><dt>Avg. prep</dt><dd id="shift-prep" class="stat-value">—</dd></div>
-        <div class="stat"><dt>Cups</dt><dd id="shift-cups" class="stat-value">0</dd></div>
-        <div class="stat"><dt>Top seller</dt><dd id="shift-topseller" class="stat-value small">—</dd></div>
-      </dl>
+      <!-- Stat strip -->
+      <div class="stat-strip" aria-live="polite">
+        <div class="stat-cell stat-pending">
+          <dt>New</dt>
+          <dd id="stat-pending" class="stat-value">0</dd>
+        </div>
+        <div class="stat-cell stat-brewing">
+          <dt>Brewing</dt>
+          <dd id="stat-brewing" class="stat-value">0</dd>
+        </div>
+        <div class="stat-cell stat-ready">
+          <dt>Ready</dt>
+          <dd id="stat-ready" class="stat-value">0</dd>
+        </div>
+        <div class="stat-cell">
+          <dt>Revenue</dt>
+          <dd id="shift-revenue" class="stat-value">PHP 0</dd>
+        </div>
+        <div class="stat-cell">
+          <dt>Avg. prep</dt>
+          <dd id="shift-prep" class="stat-value">—</dd>
+        </div>
+        <div class="stat-cell">
+          <dt>Cups</dt>
+          <dd id="shift-cups" class="stat-value">0</dd>
+        </div>
+        <div class="stat-cell stat-topseller">
+          <dt>Top seller</dt>
+          <dd id="shift-topseller" class="stat-value">—</dd>
+        </div>
+      </div>
 
-      <div id="toast-banner" role="status" aria-live="polite" style="display:none;"></div>
+      <div id="toast-banner" role="status" aria-live="polite" hidden></div>
 
-      <div class="grid">
-        <section class="panel" aria-labelledby="orders-h">
+      <!-- Two columns -->
+      <div class="dashboard-grid">
+        <!-- LEFT: Queue panel -->
+        <section class="panel orders-panel" aria-labelledby="orders-h">
           <div class="panel-head">
-            <h2 id="orders-h">Queue<span id="order-count-badge" class="count">0</span></h2>
-            <button type="button" id="clear-completed-btn" class="text-btn">Clear completed</button>
+            <h2 id="orders-h">Queue <span id="order-count-badge" class="count">0</span></h2>
+            <button type="button" id="clear-completed-btn" class="btn btn-text">Clear completed</button>
           </div>
 
-          <label class="sr-only" for="order-search" style="position:absolute;left:-9999px;">Search orders</label>
+          <label for="order-search" class="sr-only">Search orders</label>
           <input type="text" id="order-search" placeholder="Search by name or order number">
+
           <div class="filters" id="order-filter-tabs">
             <button type="button" class="filter-tab active" data-filter="all">All</button>
             <button type="button" class="filter-tab" data-filter="Pending">New</button>
@@ -88,15 +132,19 @@
           <div id="orders-container" class="orders-column"></div>
         </section>
 
+        <!-- RIGHT: Menu availability + Customer notes -->
         <aside>
           <section class="panel" aria-labelledby="menu-h">
-            <div class="panel-head"><h2 id="menu-h">Menu availability</h2><span class="count" id="soldout-count">All available</span></div>
+            <div class="panel-head">
+              <h2 id="menu-h">Menu availability</h2>
+              <span class="count" id="soldout-count">All available</span>
+            </div>
             <div id="menu-status-grid"></div>
           </section>
 
           <section class="panel" aria-labelledby="fb-h">
             <div class="panel-head">
-              <h2 id="fb-h">Customer notes<span id="suggestion-count-badge" class="count">0</span></h2>
+              <h2 id="fb-h">Customer notes <span id="suggestion-count-badge" class="count">0</span></h2>
             </div>
             <div id="suggestions-container" class="suggestions-scroll-box"></div>
           </section>
@@ -105,9 +153,10 @@
     </div>
   </main>
 
-  <footer>
-    <span>© 2026 Caffequino</span>
-    <a href="index.html">Back to the website</a>
+  <!-- 5. Footer: compact dark espresso footer -->
+  <footer class="admin-footer">
+    <p>&copy; 2026 Caffequino. <span class="footer-portal">· <a href="index.html">Website Portal</a></span></p>
+    <p><a href="#">Back to top</a></p>
   </footer>
 
   <script src="script.js"></script>
@@ -131,8 +180,9 @@
         pwBtn.addEventListener('click', function () {
           var show = pw.type === 'password';
           pw.type = show ? 'text' : 'password';
-          pwBtn.textContent = show ? 'Hide password' : 'Show password';
+          pwBtn.classList.toggle('showing', show);
           pwBtn.setAttribute('aria-pressed', String(show));
+          pwBtn.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
         });
       }
 

@@ -235,14 +235,23 @@ body.dark-mode .receipt-box {
   border: 1px solid rgba(212, 165, 116, 0.16);
 }
 
-body.dark-mode .breakdown .bd-row {
+body.dark-mode .breakdown {
+  background: #140E0A;
+  padding: 12px;
+  border-radius: 8px;
+}
+
+body.dark-mode .bd-row {
   color: #D2B8A8;
   border-color: rgba(212, 165, 116, 0.1);
+  padding: 6px 0;
 }
 
 body.dark-mode .total-line {
   border-color: rgba(212, 165, 116, 0.2);
   color: #FFFDF9;
+  padding-top: 8px;
+  margin-top: 4px;
 }
 
 body.dark-mode input,
@@ -1460,28 +1469,30 @@ legend.micro-label {
 
 /* Receipt box */
 .receipt-box {
-  background: #FAF6F0;
-  border-top: 2px dashed #E6DDD0;
-  border-bottom: 2px dashed #E6DDD0;
-  padding: 12px 14px;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
+  background: #FFFFFF;
+  border: 1px solid #E0D9C8;
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  padding: 20px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
 }
 
 .breakdown {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  font-size: 0.8em;
-  color: #6E5D53;
-  min-height: 18px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  font-size: 0.95em;
+  color: #555;
 }
 
 .bd-row {
   display: flex;
   justify-content: space-between;
-  gap: 16px;
+  align-items: center;
+  padding: 6px 0;
+  border-top: 1px solid #F0ECE5;
 }
 
 /* price column must never wrap mid-value ("PHP / 114") */
@@ -1496,9 +1507,9 @@ legend.micro-label {
   align-items: center;
   font-weight: 600;
   color: #2C1A12;
-  border-top: 1px dashed #E6DDD0;
+  border-top: 1px solid #E0D9C8;
   padding-top: 8px;
-  margin-top: 4px;
+  margin-top: 6px;
 }
 
 .total-amount {
@@ -1506,8 +1517,13 @@ legend.micro-label {
   font-size: 1.5em;
   font-weight: 700;
   color: #2C1A12;
-  transition: color 200ms cubic-bezier(0.4, 0, 0.2, 1),
-              opacity 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  transition: color 200ms cubic-bezier(0.4, 0, 0.2, 1);
+  opacity: 1;
+}
+
+.total-amount:hover {
+  color: #A63F17;
+  transition: color 300ms ease;
 }
 
 [hidden] { display: none !important; }

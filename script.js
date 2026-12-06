@@ -364,6 +364,7 @@
     document.querySelectorAll('.menu-item').forEach(item => {
       const isSold = soldOut.includes(item.dataset.drink);
       item.classList.toggle('sold-out', isSold);
+      item.setAttribute('aria-disabled', String(isSold));
       if (isSold && item.classList.contains('selected')) {
         const available = [...document.querySelectorAll('.menu-item')].find(i => !soldOut.includes(i.dataset.drink));
         if (available) setDrink(available.dataset.drink);
@@ -558,6 +559,16 @@ orderElements.trackLiveBtn?.addEventListener('click', () => {
       setPaymentMethod('Cash');
       applySoldOutDrinks();
       recalc();
+
+      // Live sold-out sync: admin.html updates caffequino_soldout; re-apply without reload.
+      window.addEventListener('storage', (e) => {
+        if (e.key === 'caffequino_soldout') applySoldOutDrinks();
+      });
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden) applySoldOutDrinks();
+      });
+      window.addEventListener('pageshow', applySoldOutDrinks);
+      setInterval(applySoldOutDrinks, 3000);
     }
 
     // Menu Item Clicks
@@ -755,6 +766,7 @@ orderElements.trackLiveBtn?.addEventListener('click', () => {
 
         rows.forEach(([k, v]) => {
           const row = document.createElement('div');
+          row.className = 'bd-row';
           const dt = document.createElement('span'); dt.textContent = k;
           const dd = document.createElement('span'); dd.textContent = v;
           row.append(dt, dd);
@@ -946,10 +958,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
   loginForm.addEventListener('submit', (e) => {
     e.preventDefault();
-    const email = document.getElementById('login-email').value.trim();
+    const name = document.getElementById('login-name').value.trim();
     const password = document.getElementById('login-password').value;
 
-    if (email === 'staff@caffequino.com' && password === 'coffee123') {
+    if (name === 'staff1' && password === 'admin123') {
       sessionStorage.setItem('caffequino_logged_in', 'true');
       loginError.hidden = true;
       showDashboard();
