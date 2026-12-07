@@ -2,8 +2,15 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#1E1510">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#100C09">
+  <meta name="robots" content="noindex">
   <title>Order — Caffequino</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231E1510'/%3E%3Ctext x='16' y='23' font-size='20' text-anchor='middle' fill='%23F3ECE1' font-family='Georgia,serif'%3EC%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Young+Serif&family=Work+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
   <link rel="stylesheet" href="style.css">
 </head>
 
@@ -145,6 +152,94 @@
                 <span class="menu-base-price">PHP 114</span>
               </span>
               <span class="menu-note">Vanilla-spiked espresso layered over milk</span>
+            </span>
+          </button>
+
+          <button type="button" class="menu-item" data-drink="Dirty Matcha" data-category="hot" aria-pressed="false">
+            <img src="pictures/drinks/DirtyMacha.jpg" alt="Dirty Matcha" loading="lazy">
+            <span class="menu-content">
+              <span class="menu-row">
+                <span class="menu-name">Dirty Matcha</span>
+                <span class="menu-base-price">PHP 85</span>
+              </span>
+              <span class="menu-note">Bold espresso poured over ceremonial matcha</span>
+            </span>
+          </button>
+
+          <button type="button" class="menu-item" data-drink="Spanish Latte" data-category="hot" aria-pressed="false">
+            <img src="pictures/drinks/spanishlatte.jpg" alt="Spanish Latte" loading="lazy">
+            <span class="menu-content">
+              <span class="menu-row">
+                <span class="menu-name">Spanish Latte</span>
+                <span class="menu-base-price">PHP 85</span>
+              </span>
+              <span class="menu-note">Sweet condensed milk meets double espresso</span>
+            </span>
+          </button>
+
+          <button type="button" class="menu-item" data-drink="Strawberry Matcha Latte" data-category="iced" aria-pressed="false">
+            <img src="pictures/drinks/strawberrymatchalatte.jpg" alt="Strawberry Matcha Latte" loading="lazy">
+            <span class="menu-content">
+              <span class="menu-row">
+                <span class="menu-name">Strawberry Matcha Latte</span>
+                <span class="menu-base-price">PHP 95</span>
+              </span>
+              <span class="menu-note">Fresh strawberry swirled with premium matcha</span>
+            </span>
+          </button>
+
+          <button type="button" class="menu-item" data-drink="Chai Latte" data-category="hot" aria-pressed="false">
+            <img src="pictures/drinks/chailatte.jpg" alt="Chai Latte" loading="lazy">
+            <span class="menu-content">
+              <span class="menu-row">
+                <span class="menu-name">Chai Latte</span>
+                <span class="menu-base-price">PHP 80</span>
+              </span>
+              <span class="menu-note">Warm spices and black tea with steamed milk</span>
+            </span>
+          </button>
+
+          <button type="button" class="menu-item" data-drink="Biscoff Latte" data-category="hot" aria-pressed="false">
+            <img src="pictures/drinks/biscofflatte.jpg" alt="Biscoff Latte" loading="lazy">
+            <span class="menu-content">
+              <span class="menu-row">
+                <span class="menu-name">Biscoff Latte</span>
+                <span class="menu-base-price">PHP 90</span>
+              </span>
+              <span class="menu-note">Caramelized cookie butter blended with espresso</span>
+            </span>
+          </button>
+
+          <button type="button" class="menu-item" data-drink="Hojicha Latte" data-category="hot" aria-pressed="false">
+            <img src="pictures/drinks/hojichalatte.jpg" alt="Hojicha Latte" loading="lazy">
+            <span class="menu-content">
+              <span class="menu-row">
+                <span class="menu-name">Hojicha Latte</span>
+                <span class="menu-base-price">PHP 85</span>
+              </span>
+              <span class="menu-note">Roasted green tea with creamy steamed milk</span>
+            </span>
+          </button>
+
+          <button type="button" class="menu-item" data-drink="Vanilla Latte" data-category="hot" aria-pressed="false">
+            <img src="pictures/drinks/vanillalatte.jpg" alt="Vanilla Latte" loading="lazy">
+            <span class="menu-content">
+              <span class="menu-row">
+                <span class="menu-name">Vanilla Latte</span>
+                <span class="menu-base-price">PHP 80</span>
+              </span>
+              <span class="menu-note">Classic vanilla bean with smooth espresso</span>
+            </span>
+          </button>
+
+          <button type="button" class="menu-item" data-drink="Matcha Latte" data-category="hot" aria-pressed="false">
+            <img src="pictures/drinks/matchalatte.jpg" alt="Matcha Latte" loading="lazy">
+            <span class="menu-content">
+              <span class="menu-row">
+                <span class="menu-name">Matcha Latte</span>
+                <span class="menu-base-price">PHP 85</span>
+              </span>
+              <span class="menu-note">Ceremonial grade matcha with velvety milk</span>
             </span>
           </button>
         </div>
@@ -294,7 +389,7 @@
                     </div>
                     <div class="field" style="margin-top: 8px;">
                       <label for="ref-number">Ref / Transaction No. <span class="optional-label">(optional)</span></label>
-                      <input type="text" id="ref-number" name="ref_number" placeholder="e.g. 1002 9482 1928" autocomplete="off">
+                      <input type="text" id="ref-number" name="ref_number" placeholder="e.g. 1002 9482 1928" autocomplete="off" inputmode="numeric" autocapitalize="off">
                     </div>
                   </div>
                 </div>
@@ -331,7 +426,7 @@
       <p class="modal-sub">Thank you for your order! Your drink is being prepared.</p>
       <div class="receipt" id="receipt-body"></div>
       <div class="receipt-total"><span>Total</span><strong id="receipt-total" aria-live="polite" aria-atomic="true">PHP 75</strong></div>
-      <button type="button" class="submit-btn" id="track-live-btn" style="background: #2C5E3B; margin-bottom: 8px;">Track Order Live &#x1F4E6;</button>
+      <button type="button" class="submit-btn" id="track-live-btn" style="background: #2C5E3B; margin-bottom: 8px;">Track Order Live</button>
       <button type="button" class="submit-btn" id="modal-done">Done</button>
       <button type="button" class="cancel-btn" id="cancel-receipt-btn">Cancel Order</button>
     </div>

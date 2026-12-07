@@ -3,7 +3,10 @@
   const PRICES = {
     'Espresso': 75, 'Cappuccino': 75, 'Caffè Latte': 75, 'Mocha': 75,
     'Hot Chocolate': 55, 'Iced Americano': 114, 'Cold Brew': 59,
-    'Iced Caramel Macchiato': 114
+    'Iced Caramel Macchiato': 114,
+    'Dirty Matcha': 85, 'Spanish Latte': 85, 'Strawberry Matcha Latte': 95,
+    'Chai Latte': 80, 'Biscoff Latte': 90, 'Hojicha Latte': 85,
+    'Vanilla Latte': 80, 'Matcha Latte': 85
   };
 
   let state = {
@@ -103,6 +106,48 @@
     });
   }
 
+  // --- Mobile Navigation (burger) ---
+  // On phones the nav links wrap under the brand; a burger collapses them
+  // behind one button that works with touch and keyboard and closes on tap.
+  function initMobileNav() {
+    const nav = document.querySelector('header nav');
+    const headerContent = document.querySelector('header .header-content');
+    if (!nav || !headerContent || getEl('nav-burger')) return;
+
+    const burger = document.createElement('button');
+    burger.type = 'button';
+    burger.id = 'nav-burger';
+    burger.className = 'nav-burger';
+    burger.setAttribute('aria-expanded', 'false');
+    burger.setAttribute('aria-controls', 'site-nav');
+    burger.setAttribute('aria-label', 'Open menu');
+    burger.innerHTML = '<span class="nav-burger-line"></span><span class="nav-burger-line"></span><span class="nav-burger-line"></span>';
+    headerContent.appendChild(burger);
+    nav.id = 'site-nav';
+
+    const setOpen = (open) => {
+      headerContent.classList.toggle('nav-open', open);
+      burger.setAttribute('aria-expanded', String(open));
+      burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    };
+
+    burger.addEventListener('click', () => {
+      setOpen(!headerContent.classList.contains('nav-open'));
+    });
+
+    // Close after a link is tapped (delegate so it also covers theme toggle? no — links only)
+    nav.addEventListener('click', (e) => {
+      if (e.target.closest('a')) setOpen(false);
+    });
+    // Close on Escape, return focus to burger
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && headerContent.classList.contains('nav-open')) {
+        setOpen(false);
+        burger.focus();
+      }
+    });
+  }
+
   // --- Tracker Logic ---
   function updateTrackerBadge() {
     if (!trackerElements.count) return;
@@ -151,12 +196,13 @@
         queueText = 'Brewing now — almost ready!';
         ewtMinutes = 2;
       } else if (status === 'Awaiting Payment') {
-        queueText = 'Waiting for payment verification';
+        queueText = order.paymentVerified ? 'Payment confirmed!' : 'Waiting for payment verification';
         ewtMinutes = 0;
       } else if (orderIndex !== -1) {
         const aheadCount = orderIndex;
         ewtMinutes = (aheadCount + 1) * 3;
-        queueText = aheadCount === 0 ? 'You are next in queue!' : `You are ${aheadCount} order${aheadCount > 1 ? 's' : ''} away from being brewed`;
+        const paidPrefix = order.paymentVerified ? 'Payment confirmed! ' : '';
+        queueText = aheadCount === 0 ? paidPrefix + 'You are next in queue!' : paidPrefix + `You are ${aheadCount} order${aheadCount > 1 ? 's' : ''} away from being brewed`;
       } else {
         queueText = 'In queue';
       }
@@ -165,6 +211,10 @@
       const stage2Active = status === 'Pending' || status === 'Brewing' || status === 'Ready';
       const stage3Active = status === 'Brewing' || status === 'Ready';
       const stage4Active = status === 'Ready';
+
+      const paymentDone = !!order.paymentVerified;
+      const paymentStageLabel = paymentDone ? 'Paid' : 'Awaiting';
+      const paymentStageColor = paymentDone ? '#2E7D32' : '#3D2516';
 
       return `
         <div style="background: #FAF6F0; border: 1px solid #E6DDD0; border-radius: 14px; padding: 16px; margin-bottom: 14px; display: flex; flex-direction: column; gap: 12px; box-shadow: 0 2px 8px rgba(44,26,18,0.06);">
@@ -179,7 +229,7 @@
           <div style="display: flex; align-items: center; justify-content: space-between; background: #FFF; border: 1px solid #E6DDD0; border-radius: 10px; padding: 10px 14px; margin-top: 4px;">
             <div style="text-align: center; flex: 1; opacity: ${stage1Active ? '1' : '0.4'};">
               <div style="font-size: 0.85em; font-weight: 700;">[Payment]</div>
-              <div style="font-size: 0.75em; font-weight: 700; color: #3D2516; margin-top: 2px;">Awaiting</div>
+              <div style="font-size: 0.75em; font-weight: 700; color: ${paymentStageColor}; margin-top: 2px;">${paymentStageLabel}</div>
             </div>
             <div style="flex: 0 0 24px; text-align: center; color: #B86B35; font-weight: bold;">➔</div>
             <div style="text-align: center; flex: 1; opacity: ${stage2Active ? '1' : '0.4'};">
@@ -487,6 +537,7 @@
   // --- Initialization ---
   document.addEventListener('DOMContentLoaded', () => {
     initTheme();
+    initMobileNav();
 
     const isStaffPortal = document.getElementById('login-view') || document.getElementById('dashboard-view');
 
@@ -742,7 +793,7 @@ orderElements.trackLiveBtn?.addEventListener('click', () => {
         paymentMethod: paymentMethod,
         ref_number: refNumber,
         instructions: data.get('notes') || data.get('instructions') || '',
-        status: isCashless ? 'Awaiting Payment' : 'Pending'
+        status: 'Awaiting Payment'
       };
 
       localStorage.setItem('caffequino_next_orderno', nextNo + 1);
@@ -949,7 +1000,15 @@ const MENU_ITEMS = [
   'Hot Chocolate',
   'Iced Americano',
   'Cold Brew',
-  'Iced Caramel Macchiato'
+  'Iced Caramel Macchiato',
+  'Dirty Matcha',
+  'Spanish Latte',
+  'Strawberry Matcha Latte',
+  'Chai Latte',
+  'Biscoff Latte',
+  'Hojicha Latte',
+  'Vanilla Latte',
+  'Matcha Latte'
 ];
 
 let currentFilter = 'all';
@@ -1177,7 +1236,9 @@ function renderLiveOrders() {
 
     let paymentLine = '';
     if (paymentMethod === 'Cash') {
-      paymentLine = `<br><small>Cash. Collect PHP ${order.total} at handover.</small>`;
+      paymentLine = paymentVerified
+        ? `<br><small>Cash: received</small>`
+        : `<br><small style="color: var(--pending); font-weight: 500;">Cash: not received yet</small>`;
     } else if (isCashless) {
       if (paymentVerified) {
         paymentLine = `<br><small>${escapeHtml(paymentMethod)}, ref ${escapeHtml(order.ref || order.ref_number || 'N/A')}: verified</small>`;
@@ -1199,18 +1260,24 @@ function renderLiveOrders() {
     const seg5 = stNum === 5 ? 'current' : '';
 
     let primaryAction = '';
+    const unpaid = !paymentVerified;
     if (status === 'Awaiting Payment') {
-      primaryAction = `<button type="button" class="action-btn" onclick="verifyPayment(${idx})">Done paying</button>`;
+      // Payment gate: staff must confirm payment before brewing unlocks
+      primaryAction = `<button type="button" class="action-btn" onclick="verifyPayment(${idx})">Done Payment — ${isCashless ? escapeHtml(paymentMethod) : 'Cash'} received</button>`;
+    } else if (status === 'Pending' && unpaid) {
+      // Legacy unpaid order: gate applies too
+      primaryAction = `<button type="button" class="action-btn" onclick="verifyPayment(${idx})">Done Payment — ${isCashless ? escapeHtml(paymentMethod) : 'Cash'} received</button>`;
     } else if (status === 'Pending') {
       primaryAction = `<button type="button" class="action-btn" onclick="updateOrderStatus(${idx}, 'Brewing')">Start brewing</button>`;
     } else if (status === 'Brewing') {
       primaryAction = `<button type="button" class="action-btn" onclick="updateOrderStatus(${idx}, 'Ready')">Mark ready</button>`;
     } else if (status === 'Ready') {
-      primaryAction = `<button type="button" class="action-btn" onclick="updateOrderStatus(${idx}, 'Completed')">${isCashless ? 'Hand over' : 'Collect PHP ' + order.total + ' & hand over'}</button>`;
+      primaryAction = `<button type="button" class="action-btn" onclick="updateOrderStatus(${idx}, 'Completed')">Hand over</button>`;
     } else if (status === 'Completed') {
       primaryAction = `<button type="button" class="action-btn" onclick="completeOrder(${idx})">Remove</button>`;
     } else if (status === 'Cancelled') {
-      primaryAction = `<button type="button" class="action-btn" onclick="updateOrderStatus(${idx}, 'Pending')">Reopen</button>`;
+      const reopenTo = paymentVerified ? 'Pending' : 'Awaiting Payment';
+      primaryAction = `<button type="button" class="action-btn" onclick="updateOrderStatus(${idx}, '${reopenTo}')">Reopen</button>`;
     }
 
     let secondaryActions = '';
@@ -1245,7 +1312,9 @@ function renderLiveOrders() {
             </div>
             <div style="display: flex; align-items: center;">
               ${tagHtml}
-              <span class="status-badge">${status === 'Pending' ? 'New' : status}</span>
+              ${status === 'Pending' && paymentVerified
+                ? `<span class="status-badge" style="background: var(--status-ready); color: var(--paper); border-color: var(--status-ready);">Done Payment</span>`
+                : `<span class="status-badge">${status === 'Awaiting Payment' ? 'Awaiting Payment' : status === 'Pending' ? 'New' : status}</span>`}
             </div>
           </div>
           <div class="order-items-list">
@@ -1254,7 +1323,7 @@ function renderLiveOrders() {
             ${order.instructions ? `<br><small>Note: ${escapeHtml(order.instructions)}</small>` : ''}
           </div>
           <div class="order-progress-bar">
-            <div class="progress-seg ${seg1}">Awaiting Payment</div>
+            <div class="progress-seg ${seg1}">${paymentVerified ? 'Paid' : 'Awaiting Payment'}</div>
             <div class="progress-seg ${seg2}">Received</div>
             <div class="progress-seg ${seg3}">Brewing</div>
             <div class="progress-seg ${seg4}">Ready</div>
@@ -1323,15 +1392,16 @@ window.verifyPayment = function(index) {
   let orders = [];
   try { orders = JSON.parse(localStorage.getItem('caffequino_orders') || '[]'); } catch (e) {}
   if (orders[index]) {
+    // Badge click = payment received: badge turns to "Done Payment", order enters queue
     orders[index].paymentVerified = true;
     orders[index].verifiedAt = Date.now();
-    // Verified cashless orders enter the queue
     if (orders[index].status === 'Awaiting Payment') {
       orders[index].status = 'Pending';
       orders[index].createdAt = Date.now();
     }
     localStorage.setItem('caffequino_orders', JSON.stringify(orders));
     renderLiveOrders();
+    renderStats(orders);
   }
 };
 

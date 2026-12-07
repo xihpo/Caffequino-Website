@@ -71,7 +71,10 @@ body {
 
 /* Links */
 a { color: var(--accent); text-decoration: none; }
+@media (hover: hover) and (pointer: fine) {
 a:hover { text-decoration: underline; }
+}
+
 
 /* Code */
 code { font-family: var(--font-mono); font-size: 0.875em; background: var(--rule); padding: 0.1em 0.3em; border-radius: 0; }
@@ -127,21 +130,103 @@ code { font-family: var(--font-mono); font-size: 0.875em; background: var(--rule
 main { flex: 1; max-width: 1400px; width: 100%; margin: 0 auto; padding: var(--space-5); }
 
 /* ========================================================================
-   3. SIGN-IN VIEW — narrow left-aligned form
+   3. SIGN-IN VIEW — split panel: espresso brand board + form
    ======================================================================== */
 .login-view {
-  max-width: 360px;
-  margin: var(--space-8) auto;
-  padding: var(--space-6);
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  max-width: 960px;
+  margin: var(--space-7) auto;
   background: var(--panel);
   border: 1px solid var(--rule);
+  overflow: hidden;
 }
 
-.login-view h2 {
+.login-brand {
+  background: #231712;
+  color: #FFFDF9;
+  padding: var(--space-7) var(--space-6);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-6);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Subtle pixel-grid motif, same as the site header */
+.login-brand::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%232C1A12' fill-opacity='0.14'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4H6zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.login-brand > * { position: relative; }
+
+.login-brand-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: #D6C7BC;
+}
+.login-brand-badge svg { width: 22px; height: 22px; flex-shrink: 0; }
+
+.login-brand h2 {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(1.9rem, 3.4vw, 2.6rem);
+  font-weight: 700;
+  line-height: 1.15;
+  margin: 0;
+  color: #FFFDF9;
+}
+.login-brand h2 em {
+  font-style: italic;
+  color: #E08A4E;
+}
+.login-brand p {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: #D6C7BC;
+  max-width: 32ch;
+}
+
+.login-brand-foot {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #8A7568;
+}
+.login-brand-foot strong { color: #D6C7BC; font-weight: 500; }
+
+.login-form-panel {
+  padding: var(--space-7) var(--space-6);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.login-form-panel .login-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--soft-ink);
+  margin: 0 0 var(--space-2) 0;
+}
+.login-form-panel h3 {
   font-family: var(--font-heading);
   font-size: 1.5rem;
   font-weight: 400;
-  margin: 0 0 var(--space-1) 0;
+  margin: 0 0 var(--space-5) 0;
   color: var(--ink);
 }
 
@@ -157,6 +242,18 @@ main { flex: 1; max-width: 1400px; width: 100%; margin: 0 auto; padding: var(--s
 body.dark-mode .error-msg {
   background: #3A1A1A;
   color: var(--status-danger);
+}
+body.dark-mode .login-brand { background: #1B100B; }
+
+@media (max-width: 720px) {
+  .login-view {
+    grid-template-columns: 1fr;
+    margin: var(--space-5) var(--space-3);
+  }
+  .login-brand { padding: var(--space-5) var(--space-5) var(--space-4); gap: var(--space-4); }
+  .login-brand p { display: none; }
+  .login-brand-foot { display: none; }
+  .login-form-panel { padding: var(--space-5) var(--space-5) var(--space-6); }
 }
 
 .field { margin-bottom: var(--space-4); }
@@ -198,7 +295,10 @@ body.dark-mode .error-msg {
   display: inline-flex;
   align-items: center;
 }
+@media (hover: hover) and (pointer: fine) {
 .show-pw:hover { color: var(--accent); }
+}
+
 .pw-eye { width: 20px; height: 20px; display: block; }
 /* Closed (slashed) eye while password hidden; open eye when visible */
 .pw-eye-open { display: none; }
@@ -231,16 +331,28 @@ body.dark-mode .error-msg {
   width: 100%;
   margin-top: var(--space-2);
 }
+@media (hover: hover) and (pointer: fine) {
 .btn-accent:hover { background: #8B3513; border-color: #8B3513; }
+}
+
+@media (hover: hover) and (pointer: fine) {
 body.dark-mode .btn-accent:hover { background: #C9683D; border-color: #C9683D; }
+}
+
 
 .btn-outline {
   background: transparent;
   color: var(--ink);
   border-color: var(--rule);
 }
+@media (hover: hover) and (pointer: fine) {
 .btn-outline:hover { background: var(--panel); border-color: var(--soft-ink); }
+}
+
+@media (hover: hover) and (pointer: fine) {
 body.dark-mode .btn-outline:hover { background: var(--dark-bar); }
+}
+
 
 .btn-text {
   background: transparent;
@@ -252,7 +364,10 @@ body.dark-mode .btn-outline:hover { background: var(--dark-bar); }
   text-transform: uppercase;
   letter-spacing: 0.05em;
 }
+@media (hover: hover) and (pointer: fine) {
 .btn-text:hover { color: var(--accent); text-decoration: underline; }
+}
+
 
 .demo-note {
   margin: var(--space-5) 0 0 0;
@@ -455,7 +570,10 @@ body.dark-mode #toast-banner { background: var(--accent); color: var(--dark-bar)
   white-space: nowrap;
   transition: color 0.15s ease, border-color 0.15s ease;
 }
+@media (hover: hover) and (pointer: fine) {
 .filter-tab:hover { color: var(--ink); }
+}
+
 .filter-tab.active {
   color: var(--accent);
   border-bottom-color: var(--accent);
@@ -568,6 +686,22 @@ body.dark-mode #toast-banner { background: var(--accent); color: var(--dark-bar)
   color: var(--paper);
   border-color: #D4894A;
 }
+/* Awaiting Payment badge is a clickable button: reset button chrome */
+.order-card button.status-badge-click,
+button.status-badge-click {
+  font-family: var(--font-mono);
+  background: color-mix(in srgb, var(--status-pending) 12%, var(--panel));
+  color: var(--status-pending);
+  border-color: currentColor;
+  cursor: pointer;
+}
+@media (hover: hover) and (pointer: fine) {
+.order-card button.status-badge-click:hover,
+button.status-badge-click:hover {
+  background: color-mix(in srgb, var(--status-pending) 24%, var(--panel));
+}
+}
+
 
 /* Progress timeline */
 .order-progress-bar {
@@ -609,7 +743,10 @@ body.dark-mode #toast-banner { background: var(--accent); color: var(--dark-bar)
   white-space: nowrap;
   transition: opacity 0.15s ease;
 }
+@media (hover: hover) and (pointer: fine) {
 .action-btn:hover { opacity: 0.85; }
+}
+
 /* Per-status primary button colors matching screenshot */
 .order-card.status-pending .action-btn { background: var(--status-danger); color: var(--paper); }
 .order-card.status-brewing .action-btn { background: var(--status-brewing); color: var(--paper); }
@@ -631,7 +768,10 @@ body.dark-mode #toast-banner { background: var(--accent); color: var(--dark-bar)
   padding: 0;
   text-align: left;
 }
+@media (hover: hover) and (pointer: fine) {
 .text-link-btn:hover { text-decoration: underline; color: var(--status-danger); }
+}
+
 
 /* Cancel details */
 .cancel-details { font-size: 0.8rem; margin-top: var(--space-2); }
@@ -640,7 +780,10 @@ body.dark-mode #toast-banner { background: var(--accent); color: var(--dark-bar)
 .cancel-reason-btn {
   font: inherit; font-size: 0.75rem; background: var(--panel); border: 1px solid var(--rule); color: var(--ink); padding: 4px 8px; cursor: pointer; text-align: left; border-radius: 0;
 }
+@media (hover: hover) and (pointer: fine) {
 .cancel-reason-btn:hover { border-color: var(--danger); color: var(--danger); }
+}
+
 
 /* Empty state */
 #orders-container > div:not(.order-card),
@@ -777,7 +920,10 @@ body.dark-mode .progress-seg.active { background: var(--accent); color: var(--da
   transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
   width: 100%;
 }
+@media (hover: hover) and (pointer: fine) {
 .action-btn:hover { background: var(--paper); border-color: var(--soft-ink); }
+}
+
 .action-btn:disabled { opacity: 0.4; cursor: not-allowed; }
 .action-btn.complete,
 .action-btn[onclick*="Ready"],
@@ -785,6 +931,7 @@ body.dark-mode .progress-seg.active { background: var(--accent); color: var(--da
   color: var(--status-ready);
   border-color: var(--status-ready);
 }
+@media (hover: hover) and (pointer: fine) {
 .action-btn.complete:hover,
 .action-btn[onclick*="Ready"]:hover,
 .action-btn[onclick*="Completed"]:hover {
@@ -792,26 +939,34 @@ body.dark-mode .progress-seg.active { background: var(--accent); color: var(--da
   color: var(--paper);
   border-color: var(--status-ready);
 }
+}
+
 .action-btn[onclick*="cancel"],
 .action-btn[onclick*="Cancel"] {
   color: var(--status-danger);
   border-color: var(--status-danger);
 }
+@media (hover: hover) and (pointer: fine) {
 .action-btn[onclick*="cancel"]:hover,
 .action-btn[onclick*="Cancel"]:hover {
   background: var(--status-danger);
   color: var(--paper);
 }
+}
+
 .action-btn[onclick*="verify"],
 .action-btn[onclick*="Verify"] {
   color: var(--status-brewing);
   border-color: var(--status-brewing);
 }
+@media (hover: hover) and (pointer: fine) {
 .action-btn[onclick*="verify"]:hover,
 .action-btn[onclick*="Verify"]:hover {
   background: var(--status-brewing);
   color: var(--paper);
 }
+}
+
 
 .text-link-btn,
 .cancel-reason-btn {
@@ -825,11 +980,14 @@ body.dark-mode .progress-seg.active { background: var(--accent); color: var(--da
   padding: var(--space-1) var(--space-2);
   cursor: pointer;
 }
+@media (hover: hover) and (pointer: fine) {
 .text-link-btn:hover,
 .cancel-reason-btn:hover {
   border-color: var(--accent);
   color: var(--accent);
 }
+}
+
 .cancel-details summary {
   font-family: var(--font-mono);
   font-size: 0.625rem;
@@ -865,12 +1023,21 @@ body.dark-mode .progress-seg.active { background: var(--accent); color: var(--da
   cursor: pointer;
   transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
+@media (hover: hover) and (pointer: fine) {
 .action-btn:hover { background: var(--paper); border-color: var(--soft-ink); }
+}
+
 .action-btn:disabled { opacity: 0.4; cursor: not-allowed; }
 .action-btn.complete { color: var(--status-ready); border-color: var(--status-ready); }
+@media (hover: hover) and (pointer: fine) {
 .action-btn.complete:hover { background: var(--status-ready); color: var(--paper); }
+}
+
 .action-btn.cancel { color: var(--status-danger); border-color: var(--status-danger); }
+@media (hover: hover) and (pointer: fine) {
 .action-btn.cancel:hover { background: var(--status-danger); color: var(--paper); }
+}
+
 
 /* Menu status grid (rendered by script.js — overrides inline styles) */
 #menu-status-grid { display: flex; flex-direction: column; gap: 0; }
@@ -902,7 +1069,10 @@ body.dark-mode .progress-seg.active { background: var(--accent); color: var(--da
   border-radius: 0 !important;
   transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease !important;
 }
+@media (hover: hover) and (pointer: fine) {
 .sold-out-toggle:hover { border-color: var(--soft-ink) !important; }
+}
+
 .sold-out-toggle.active {
   background: var(--status-danger) !important;
   border-color: var(--status-danger) !important;
@@ -968,10 +1138,13 @@ body.dark-mode .sold-out-toggle.active {
   padding: var(--space-1) var(--space-2) !important;
   cursor: pointer !important;
 }
+@media (hover: hover) and (pointer: fine) {
 .suggestions-scroll-box button:hover {
   background: var(--status-danger) !important;
   color: var(--paper) !important;
 }
+}
+
 body.dark-mode .suggestions-scroll-box > div {
   background: var(--panel) !important;
   border-color: var(--rule) !important;
@@ -999,20 +1172,26 @@ body.dark-mode .suggestions-scroll-box > div {
   text-decoration: none;
   transition: color 0.2s;
 }
+@media (hover: hover) and (pointer: fine) {
 .footer-portal a:hover {
   color: #D4894A;
   text-decoration: underline;
 }
+}
+
 .admin-footer a {
   color: #D4894A;
   text-decoration: none;
   font-weight: 500;
   transition: color 0.2s;
 }
+@media (hover: hover) and (pointer: fine) {
 .admin-footer a:hover {
   color: #E8A468;
   text-decoration: underline;
 }
+}
+
 
 /* ========================================================================
    Theme Toggle Button — same pill design as the main website (style.css)
@@ -1037,6 +1216,7 @@ body.dark-mode .suggestions-scroll-box > div {
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
   user-select: none;
 }
+@media (hover: hover) and (pointer: fine) {
 .theme-toggle-btn:hover {
   background: rgba(255, 253, 249, 0.24);
   border-color: rgba(255, 253, 249, 0.55);
@@ -1044,6 +1224,8 @@ body.dark-mode .suggestions-scroll-box > div {
   transform: translateY(-1px);
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
 }
+}
+
 .theme-toggle-btn:active {
   transform: translateY(0) scale(0.97);
 }
@@ -1062,13 +1244,19 @@ body.dark-mode .suggestions-scroll-box > div {
   display: block;
   transition: transform 0.3s ease;
 }
+@media (hover: hover) and (pointer: fine) {
 .theme-toggle-btn:hover .theme-toggle-icon {
   background: #B86B35;
   color: #FFFDF9;
 }
+}
+
+@media (hover: hover) and (pointer: fine) {
 .theme-toggle-btn:hover .theme-toggle-icon svg {
   transform: rotate(20deg);
 }
+}
+
 .theme-toggle-label {
   letter-spacing: 0.04em;
   line-height: 1;
@@ -1078,22 +1266,31 @@ body.dark-mode .theme-toggle-btn {
   border-color: rgba(232, 213, 195, 0.25);
   color: #F5EFE6;
 }
+@media (hover: hover) and (pointer: fine) {
 body.dark-mode .theme-toggle-btn:hover {
   background: rgba(61, 44, 33, 0.85);
   border-color: #D4A574;
   color: #FFFDF9;
 }
+}
+
 body.dark-mode .theme-toggle-btn .theme-toggle-icon {
   background: rgba(212, 165, 116, 0.25);
   color: #F5D0A9;
 }
+@media (hover: hover) and (pointer: fine) {
 body.dark-mode .theme-toggle-btn:hover .theme-toggle-icon {
   background: #D4A574;
   color: #1A120B;
 }
+}
+
+@media (hover: hover) and (pointer: fine) {
 body.dark-mode .theme-toggle-btn:hover .theme-toggle-icon svg {
   transform: rotate(-20deg);
 }
+}
+
 
 /* ========================================================================
    Utility / Helpers/* ========================================================================
@@ -1113,4 +1310,78 @@ body.dark-mode .theme-toggle-btn:hover .theme-toggle-icon svg {
 @media (max-width: 640px) {
   .order-card { flex-direction: column; }
   .order-actions { margin-left: 0; min-width: 0; width: 100%; }
+}
+
+/* ========================================================================
+   MOBILE RESPONSIVE LAYER (added for phone/tablet support)
+   ======================================================================== */
+html {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow-x: hidden;
+}
+
+button, a, input, select, textarea, label, summary {
+  touch-action: manipulation;
+}
+
+button, [role="button"], .filter-tab, .action-btn, .sold-out-toggle,
+.btn, .show-pw, .theme-toggle-btn, .text-link-btn, .cancel-reason-btn {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+img, video, iframe { max-width: 100%; height: auto; }
+
+/* Admin header: safe area for iPhone notch */
+.admin-header {
+  padding-top: calc(14px + env(safe-area-inset-top, 0px));
+}
+
+/* Toast clears the home indicator */
+#toast-banner {
+  bottom: calc(var(--space-5) + env(safe-area-inset-bottom, 0px));
+  max-width: calc(100vw - 32px);
+}
+
+/* Filter tabs scroll horizontally instead of wrapping into a tall stack */
+@media (max-width: 720px) {
+  main { padding: var(--space-4) var(--space-3); }
+  .toolbar { flex-direction: column; align-items: stretch; }
+  .toolbar-right { justify-content: flex-start; }
+  .toolbar-right .btn { min-height: 44px; }
+  .filters {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .filters::-webkit-scrollbar { display: none; }
+  .filter-tab { flex-shrink: 0; padding: var(--space-2) var(--space-3); min-height: 44px; }
+  .panel-head { padding: var(--space-3) var(--space-4); flex-wrap: wrap; }
+  #order-search { margin: 0 var(--space-4); }
+  .order-card { margin: var(--space-3) var(--space-4); padding: var(--space-3) var(--space-4); }
+  .order-actions { width: 100%; }
+  .order-actions .action-btn { min-height: 44px; width: 100%; }
+  .order-progress-bar { flex-wrap: wrap; }
+  .progress-seg { min-width: calc(25% - var(--space-1)); }
+  .stat-cell dd { font-size: 1.15rem; }
+  #toast-banner { left: var(--space-3); right: var(--space-3); text-align: center; }
+}
+
+@media (max-width: 400px) {
+  .admin-header { padding-left: 16px; padding-right: 16px; }
+  .admin-brand { gap: 10px; }
+  .admin-header h1 { font-size: 1.35rem; }
+  .stat-cell dd { font-size: 1rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
 }
