@@ -568,15 +568,7 @@
             <p class="modal-sub">Real-time status, queue position, and estimated wait times for your coffee.</p>
             <div id="tracker-orders-list"></div>
 
-            <div class="lookup-section" style="margin-top: 16px; border-top: 1px dashed #E6DDD0; padding-top: 16px;">
-              <h4 class="lookup-title">Lost your order view? Look it up:</h4>
-              <form id="lookup-form" class="lookup-form">
-                <input type="number" id="lookup-orderno" placeholder="Order # (e.g. 101)" required>
-                <input type="text" id="lookup-name" placeholder="Your Name" required>
-                <button type="submit" class="lookup-submit-btn">Track</button>
-              </form>
-              <div id="lookup-error" class="lookup-error" hidden>Order not found. Check your order number and name.</div>
-            </div>
+                        </div>
           </div>
         `;
         document.body.appendChild(trackerModalDiv);
@@ -903,35 +895,6 @@ orderElements.trackLiveBtn?.addEventListener('click', () => {
       closeModal();
       resetCustomerFields();
     });
-
-    // Lookup in Tracker
-    const lookupForm = getEl('lookup-form');
-    const lookupError = getEl('lookup-error');
-    if (lookupForm) {
-      lookupForm.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const num = parseInt(getEl('lookup-orderno').value, 10);
-        const nameVal = getEl('lookup-name').value.trim().toLowerCase();
-        let orders = [];
-        try { orders = JSON.parse(localStorage.getItem('caffequino_orders') || '[]'); } catch (err) {}
-        const found = orders.find(o => (o.orderNo === num || (101 + orders.indexOf(o)) === num) && o.name.toLowerCase().includes(nameVal));
-
-        if (found) {
-          if (lookupError) lookupError.hidden = true;
-          let myIds = [];
-          try { myIds = JSON.parse(localStorage.getItem('caffequino_my_orders') || '[]'); } catch (err) {}
-          if (!myIds.includes(found.id)) {
-            myIds.push(found.id);
-            localStorage.setItem('caffequino_my_orders', JSON.stringify(myIds));
-          }
-          getEl('lookup-orderno').value = '';
-          getEl('lookup-name').value = '';
-          renderTrackerOrders();
-        } else {
-          if (lookupError) lookupError.hidden = false;
-        }
-      });
-    }
 
     // Storage Listener
     window.addEventListener('storage', (e) => {

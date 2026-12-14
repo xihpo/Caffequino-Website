@@ -489,11 +489,9 @@ body.dark-mode .floating-tracker-btn:hover {
 }
 
 
-body.dark-mode .lookup-section {
   border-color: rgba(212, 165, 116, 0.2);
 }
 
-body.dark-mode .lookup-title {
   color: #FFFDF9;
 }
 
@@ -2562,26 +2560,22 @@ body.dark-mode .qty-btn:focus-visible {
   margin-top: 16px;
 }
 
-.lookup-section {
   margin-top: 20px;
   border-top: 1px dashed #E6DDD0;
   padding-top: 16px;
 }
 
-.lookup-title {
   font-size: 0.9em;
   color: #3D2516;
   margin-bottom: 8px;
   font-family: 'Fraunces', serif;
 }
 
-.lookup-form {
   display: flex;
   gap: 8px;
   flex-wrap: wrap;
 }
 
-.lookup-form input {
   flex: 1;
   min-width: 120px;
   padding: 10px;
@@ -2594,11 +2588,9 @@ body.dark-mode .qty-btn:focus-visible {
   color: #2C1A12;
 }
 
-.lookup-form input:focus {
   border-color: #B86B35;
 }
 
-.lookup-submit-btn {
   padding: 10px 16px;
   background: #2C1A12;
   color: #FAF4EC;
@@ -2610,7 +2602,6 @@ body.dark-mode .qty-btn:focus-visible {
   font-family: 'Fraunces', serif;
 }
 
-.lookup-error {
   color: #A94442;
   font-size: 0.8em;
   margin-top: 6px;
@@ -3868,7 +3859,6 @@ button, a, [role="button"], input, select, textarea, label {
 
 button, [role="button"], .step, .pill, .filter-btn, .filter-tab,
 .qty-btn, .modal-close, .theme-toggle-btn, .floating-tracker-btn,
-.hours-btn, .social-btn, .section-cta a, .intro-links a, .lookup-submit-btn {
   -webkit-user-select: none;
   user-select: none;
   -webkit-touch-callout: none;
@@ -4030,9 +4020,6 @@ header::before {
   .welcome-video-container { grid-template-columns: 1fr; }
   .form-row-2col { grid-template-columns: 1fr; }
   .qty-btn { min-width: 44px; min-height: 44px; }
-  .lookup-form { flex-direction: column; }
-  .lookup-form input { width: 100%; }
-  .lookup-submit-btn { min-height: 44px; }
   .hours-info { flex-direction: column; align-items: flex-start; gap: 12px; }
 }
 
