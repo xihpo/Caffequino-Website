@@ -385,6 +385,7 @@ body.dark-mode .cancel-btn:hover {
   background: rgba(169, 68, 66, 0.25);
   border-color: #A94442;
   color: #FF9999;
+  box-shadow: 0 6px 18px rgba(169, 68, 66, 0.35);
 }
 }
 
@@ -1672,17 +1673,20 @@ legend.micro-label {
   border-radius: 20px;
   cursor: pointer;
   margin-top: 10px;
-  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+  transition: transform 0.3s ease, background-color 150ms ease, border-color 150ms ease, color 150ms ease, box-shadow 0.3s ease;
 }
 
 @media (hover: hover) and (pointer: fine) {
 .cancel-btn:hover {
+  transform: translateY(-3px);
   background: #FDF1F0;
   border-color: #A94442;
+  box-shadow: 0 6px 18px rgba(169, 68, 66, 0.22);
 }
 }
 
 .cancel-btn:active {
+  transform: translateY(-1px);
   background: #F9E4E3;
 }
 
@@ -2513,7 +2517,8 @@ body.dark-mode .qty-btn:focus-visible {
   .selected-badge,
   .section-cta a,
   .craft-card,
-  .hours-btn {
+  .hours-btn,
+  .cancel-btn {
     transition: none !important;
     transform: none !important;
   }
