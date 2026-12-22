@@ -1,0 +1,93 @@
+/* ========================================================================
+   Utility / Helpers/* ========================================================================
+   Utility / Helpers
+   ======================================================================== */
+[hidden] { display: none !important; }
+/* Order card alignment: side column for actions (order-card renders as flex row) */
+.order-card {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+.order-card > div:first-child { flex: 1; min-width: 0; }
+.order-actions { flex-shrink: 0; }
+@media (max-width: 640px) {
+  .order-card { flex-direction: column; }
+  .order-actions { margin-left: 0; min-width: 0; width: 100%; }
+}
+
+/* ========================================================================
+   MOBILE RESPONSIVE LAYER (added for phone/tablet support)
+   ======================================================================== */
+html {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow-x: hidden;
+}
+
+button, a, input, select, textarea, label, summary {
+  touch-action: manipulation;
+}
+
+button, [role="button"], .filter-tab, .action-btn, .sold-out-toggle,
+.btn, .show-pw, .theme-toggle-btn, .text-link-btn, .cancel-reason-btn {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+img, video, iframe { max-width: 100%; height: auto; }
+
+/* Admin header: safe area for iPhone notch */
+.admin-header {
+  padding-top: calc(14px + env(safe-area-inset-top, 0px));
+}
+
+/* Toast clears the home indicator */
+#toast-banner {
+  bottom: calc(var(--space-5) + env(safe-area-inset-bottom, 0px));
+  max-width: calc(100vw - 32px);
+}
+
+/* Filter tabs scroll horizontally instead of wrapping into a tall stack */
+@media (max-width: 720px) {
+  main { padding: var(--space-4) var(--space-3); }
+  .toolbar { flex-direction: column; align-items: stretch; }
+  .toolbar-right { justify-content: flex-start; }
+  .toolbar-right .btn { min-height: 44px; }
+  .filters {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .filters::-webkit-scrollbar { display: none; }
+  .filter-tab { flex-shrink: 0; padding: var(--space-2) var(--space-3); min-height: 44px; }
+  .panel-head { padding: var(--space-3) var(--space-4); flex-wrap: wrap; }
+  #order-search { margin: 0 var(--space-4); }
+  .order-card { margin: var(--space-3) var(--space-4); padding: var(--space-3) var(--space-4); }
+  .order-actions { width: 100%; }
+  .order-actions .action-btn { min-height: 44px; width: 100%; }
+  .order-progress-bar { flex-wrap: wrap; }
+  .progress-seg { min-width: calc(25% - var(--space-1)); }
+  .stat-cell dd { font-size: 1.15rem; }
+  #toast-banner { left: var(--space-3); right: var(--space-3); text-align: center; }
+}
+
+@media (max-width: 400px) {
+  .admin-header { padding-left: 16px; padding-right: 16px; }
+  .admin-brand { gap: 10px; }
+  .admin-header h1 { font-size: 1.35rem; }
+  .stat-cell dd { font-size: 1rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
