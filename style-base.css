@@ -376,8 +376,8 @@ body.dark-mode .submit-btn:hover {
 
 body.dark-mode .cancel-btn {
   background: transparent;
-  border: 1px solid rgba(212, 165, 116, 0.25);
-  color: #D2B8A8;
+  border: 1px solid rgba(229, 115, 115, 0.35);
+  color: #E58A8A;
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -386,6 +386,10 @@ body.dark-mode .cancel-btn:hover {
   border-color: #A94442;
   color: #FF9999;
 }
+}
+
+body.dark-mode .cancel-btn:active {
+  background: rgba(169, 68, 66, 0.35);
 }
 
 
@@ -1657,22 +1661,29 @@ legend.micro-label {
 
 .cancel-btn {
   width: 100%;
-  padding: 10px 20px;
+  padding: 12px 20px;
   font-size: 0.9em;
   font-family: 'Fraunces', serif;
   font-weight: 600;
+  letter-spacing: 0.01em;
   color: #A94442;
   background: transparent;
-  border: none;
+  border: 1px solid #E3C6C4;
+  border-radius: 20px;
   cursor: pointer;
-  margin-top: 6px;
-  transition: text-decoration 150ms ease;
+  margin-top: 10px;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
 }
 
 @media (hover: hover) and (pointer: fine) {
 .cancel-btn:hover {
-  text-decoration: underline;
+  background: #FDF1F0;
+  border-color: #A94442;
 }
+}
+
+.cancel-btn:active {
+  background: #F9E4E3;
 }
 
 
@@ -2405,6 +2416,7 @@ nav a:focus-visible,
 .menu-item:focus-visible,
 .pill:focus-visible,
 .submit-btn:focus-visible,
+.cancel-btn:focus-visible,
 .hours-btn:focus-visible,
 .social-btn:focus-visible,
 .modal-close:focus-visible,
@@ -2422,6 +2434,7 @@ body.dark-mode .theme-toggle-btn:focus-visible,
 body.dark-mode .menu-item:focus-visible,
 body.dark-mode .pill:focus-visible,
 body.dark-mode .submit-btn:focus-visible,
+body.dark-mode .cancel-btn:focus-visible,
 body.dark-mode .hours-btn:focus-visible,
 body.dark-mode .social-btn:focus-visible,
 body.dark-mode .modal-close:focus-visible,
