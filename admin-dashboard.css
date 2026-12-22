@@ -121,6 +121,7 @@ body.dark-mode #toast-banner { background: var(--accent); color: var(--dark-bar)
   gap: var(--space-3);
   align-items: start;
 }
+.dashboard-grid > * { min-width: 0; }
 @media (max-width: 900px) {
   .dashboard-grid { grid-template-columns: 1fr; }
 }
@@ -156,7 +157,7 @@ body.dark-mode #toast-banner { background: var(--accent); color: var(--dark-bar)
 
 /* Search input */
 #order-search {
-  width: 100%;
+  width: calc(100% - 2 * var(--space-5));
   padding: var(--space-2) var(--space-4);
   font-family: var(--font-body);
   font-size: 0.875rem;

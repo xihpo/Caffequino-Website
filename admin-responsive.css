@@ -71,12 +71,20 @@ img, video, iframe { max-width: 100%; height: auto; }
   .filters::-webkit-scrollbar { display: none; }
   .filter-tab { flex-shrink: 0; padding: var(--space-2) var(--space-3); min-height: 44px; }
   .panel-head { padding: var(--space-3) var(--space-4); flex-wrap: wrap; }
-  #order-search { margin: 0 var(--space-4); }
+  #order-search { margin: 0 var(--space-4); width: calc(100% - 2 * var(--space-4)); }
   .order-card { margin: var(--space-3) var(--space-4); padding: var(--space-3) var(--space-4); }
   .order-actions { width: 100%; }
   .order-actions .action-btn { min-height: 44px; width: 100%; }
-  .order-progress-bar { flex-wrap: wrap; }
-  .progress-seg { min-width: calc(25% - var(--space-1)); }
+  .order-progress-bar { flex-wrap: wrap; gap: 6px; padding: var(--space-2); }
+  .progress-seg {
+    flex: 1 1 calc(33.333% - 6px);
+    min-width: 0;
+    font-size: 0.55rem;
+    letter-spacing: 0;
+    line-height: 1.25;
+    padding: 5px 2px;
+  }
+  .order-customer, .order-items-list, .micro-label { overflow-wrap: anywhere; }
   .stat-cell dd { font-size: 1.15rem; }
   #toast-banner { left: var(--space-3); right: var(--space-3); text-align: center; }
 }
