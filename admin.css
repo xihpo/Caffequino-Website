@@ -3,7 +3,7 @@
    No dependency on style.css. Matches brand design system exactly.
    ======================================================================== */
 
-/* --- CSS Custom Properties (Design Tokens) --- */
+/* --- CSS Custom Properties --- */
 :root {
   /* Light mode (default) */
   --paper: #F3ECE1;
