@@ -38,7 +38,7 @@
     updateTrackerBadge();
 
     if (myOrders.length === 0) {
-      trackerElements.list.innerHTML = `<div style="text-align: center; color: #7A5C48; padding: 25px;">No active orders found. Place an order on the menu to track it live!</div>`;
+      trackerElements.list.innerHTML = `<div class="tracker-empty">No active orders found. Place an order on the menu to track it live!</div>`;
       return;
     }
 
@@ -76,46 +76,50 @@
 
       const paymentDone = !!order.paymentVerified;
       const paymentStageLabel = paymentDone ? 'Paid' : 'Awaiting';
-      const paymentStageColor = paymentDone ? '#2E7D32' : '#3D2516';
+      const statusClass = status === 'Ready' ? 'tracker-status-ready'
+        : status === 'Brewing' ? 'tracker-status-brewing'
+        : status === 'Awaiting Payment' ? 'tracker-status-awaiting'
+        : 'tracker-status-pending';
+      const stageClass = (active) => `tracker-stage${active ? '' : ' is-inactive'}`;
 
       return `
-        <div style="background: #FAF6F0; border: 1px solid #E6DDD0; border-radius: 14px; padding: 16px; margin-bottom: 14px; display: flex; flex-direction: column; gap: 12px; box-shadow: 0 2px 8px rgba(44,26,18,0.06);">
-          <div style="display: flex; justify-content: space-between; align-items: center;">
-            <span style="font-weight: 700; color: #3D2516; font-family: 'Fraunces', serif; font-size: 1.1em;">Order #${order.orderNo || 101} — ${order.drink} (${order.quantity}x)</span>
-            <span style="font-size: 0.8em; padding: 3px 10px; border-radius: 8px; font-weight: 700; background: ${status === 'Ready' ? '#C8E6C9; color: #0F5132;' : status === 'Brewing' ? '#CFF4FC; color: #055160;' : status === 'Awaiting Payment' ? '#FFE0B2; color: #E65100;' : '#FFE5D0; color: #8F4800;'}">${status}</span>
+        <div class="tracker-card">
+          <div class="tracker-card-head">
+            <span class="tracker-order-title">Order #${order.orderNo || 101} — ${order.drink} (${order.quantity}x)</span>
+            <span class="tracker-status-badge ${statusClass}">${status}</span>
           </div>
-          <div style="font-size: 0.85em; color: #7A5C48;">
+          <div class="tracker-order-meta">
             ${order.sizeName || 'Regular'}, ${order.milk || 'Whole Milk'}, Sugar: ${order.sugar || 'Normal'}
           </div>
 
-          <div style="display: flex; align-items: center; justify-content: space-between; background: #FFF; border: 1px solid #E6DDD0; border-radius: 10px; padding: 10px 14px; margin-top: 4px;">
-            <div style="text-align: center; flex: 1; opacity: ${stage1Active ? '1' : '0.4'};">
-              <div style="font-size: 0.85em; font-weight: 700;">[Payment]</div>
-              <div style="font-size: 0.75em; font-weight: 700; color: ${paymentStageColor}; margin-top: 2px;">${paymentStageLabel}</div>
+          <div class="tracker-stages">
+            <div class="${stageClass(stage1Active)}">
+              <div class="tracker-stage-title">[Payment]</div>
+              <div class="tracker-stage-sub${paymentDone ? ' is-paid' : ''}">${paymentStageLabel}</div>
             </div>
-            <div style="flex: 0 0 24px; text-align: center; color: #B86B35; font-weight: bold;">➔</div>
-            <div style="text-align: center; flex: 1; opacity: ${stage2Active ? '1' : '0.4'};">
-              <div style="font-size: 0.85em; font-weight: 700;">[Queue]</div>
-              <div style="font-size: 0.75em; font-weight: 700; color: #3D2516; margin-top: 2px;">Received</div>
+            <div class="tracker-arrow">➔</div>
+            <div class="${stageClass(stage2Active)}">
+              <div class="tracker-stage-title">[Queue]</div>
+              <div class="tracker-stage-sub">Received</div>
             </div>
-            <div style="flex: 0 0 24px; text-align: center; color: #B86B35; font-weight: bold;">➔</div>
-            <div style="text-align: center; flex: 1; opacity: ${stage3Active ? '1' : '0.4'};">
-              <div style="font-size: 0.85em; font-weight: 700;">[Brew]</div>
-              <div style="font-size: 0.75em; font-weight: 700; color: #3D2516; margin-top: 2px;">Brewing</div>
+            <div class="tracker-arrow">➔</div>
+            <div class="${stageClass(stage3Active)}">
+              <div class="tracker-stage-title">[Brew]</div>
+              <div class="tracker-stage-sub">Brewing</div>
             </div>
-            <div style="flex: 0 0 24px; text-align: center; color: #B86B35; font-weight: bold;">➔</div>
-            <div style="text-align: center; flex: 1; opacity: ${stage4Active ? '1' : '0.4'};">
-              <div style="font-size: 0.85em; font-weight: 700;">[Ready]</div>
-              <div style="font-size: 0.75em; font-weight: 700; color: #3D2516; margin-top: 2px;">Pickup</div>
+            <div class="tracker-arrow">➔</div>
+            <div class="${stageClass(stage4Active)}">
+              <div class="tracker-stage-title">[Ready]</div>
+              <div class="tracker-stage-sub">Pickup</div>
             </div>
           </div>
 
-          <div style="display: flex; justify-content: space-between; align-items: center; background: #F5EFE6; padding: 8px 12px; border-radius: 8px; font-size: 0.85em;">
-            <span style="color: #5C3A22; font-weight: 600;">Queue: ${queueText}</span>
-            <span style="color: #B86B35; font-weight: 700;">Est. Wait: ~${ewtMinutes} min</span>
+          <div class="tracker-queue">
+            <span class="tracker-queue-text">Queue: ${queueText}</span>
+            <span class="tracker-queue-wait">Est. Wait: ~${ewtMinutes} min</span>
           </div>
 
-          ${canCancel ? `<div style="display: flex; justify-content: flex-end; margin-top: 4px;"><button type="button" onclick="cancelCustomerOrder(${order.id})" style="background: #FFF1F0; color: #A94442; border: 1px solid #EBCCD1; border-radius: 6px; padding: 4px 10px; font-size: 0.75em; font-weight: 600; cursor: pointer;">Cancel Order</button></div>` : ''}
+          ${canCancel ? `<div class="tracker-cancel-row"><button type="button" class="tracker-cancel-btn" onclick="cancelCustomerOrder(${order.id})">Cancel Order</button></div>` : ''}
         </div>
       `;
     }).join('');

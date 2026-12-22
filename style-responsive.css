@@ -125,6 +125,11 @@ header::before {
 }
 
 @media (max-width: 480px) {
+  .tracker-stages { padding: 8px 6px; gap: 2px; }
+  .tracker-stage-title { font-size: 0.72em; }
+  .tracker-stage-sub { font-size: 0.66em; }
+  .tracker-arrow { flex-basis: 12px; font-size: 0.85em; }
+  .tracker-order-title { font-size: 1em; }
   .step-label { display: none; }          /* numbers only: bar always fits */
   .step-bar { padding: 0 4px; }
   .step { padding: 0 6px; }
